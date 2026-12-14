@@ -14,6 +14,11 @@
 
 Για να το βλέπεις online, ενεργοποίησε το GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
 
-## Κινούμενη επίδειξη βήμα-βήμα
+## Περιεχόμενα
 
-Το `vima-vima.html` δείχνει με κινούμενα σχέδια όλη την εγκατάσταση σε 12 βήματα, από την πλακέτα που ήδη δουλεύει μέχρι τη βαθμονόμηση. Online: `https://lvarnavas.github.io/lilygo/vima-vima.html`
+| Τι | Online | Αρχείο |
+| --- | --- | --- |
+| 3D μοντέλο εγκατάστασης | https://lvarnavas.github.io/lilygo/ | `index.html` |
+| Κινούμενη επίδειξη 12 βημάτων | https://lvarnavas.github.io/lilygo/vima-vima.html | `vima-vima.html` |
+| Γραπτός οδηγός βήμα-βήμα | [docs/egkatastasi-vima-vima.md](docs/egkatastasi-vima-vima.md) | |
+| Πλήρης οδηγός εγκατάστασης (υλικά, καταστήματα, λεπτομέρειες) | [docs/odigos-egkatastasis.md](docs/odigos-egkatastasis.md) | |
