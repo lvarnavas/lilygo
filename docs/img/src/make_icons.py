@@ -177,19 +177,19 @@ I["fortistis"] = svg("""
 """, "φορτιστής USB")
 
 I["thiki_varous"] = svg("""
-<ellipse cx="60" cy="72" rx="46" ry="14" fill="#5f7d8c"/>
-<path d="M14 72 v12 a46 14 0 0 0 92 0 v-12" fill="#4f6b79"/>
-<ellipse cx="60" cy="72" rx="46" ry="14" fill="#6d8c9c"/>
-<ellipse cx="60" cy="70" rx="28" ry="8.5" fill="#4f6b79"/>
-<rect x="44" y="60" width="32" height="10" fill="#c9cccf"/>
-<path d="M76 64 q16 0 34 -6" stroke="#c0392b" stroke-width="2" fill="none"/>
-<path d="M76 66 q16 2 34 -2" stroke="#222" stroke-width="2" fill="none"/>
-<path d="M76 68 q16 4 34 2" stroke="#fff" stroke-width="2" fill="none"/>
-<ellipse cx="60" cy="34" rx="28" ry="8.5" fill="#6d8c9c"/>
-<path d="M32 34 v10 a28 8.5 0 0 0 56 0 v-10" fill="#5f7d8c"/>
-<ellipse cx="60" cy="34" rx="28" ry="8.5" fill="#7d9cac"/>
-<path d="M60 48 v8 M56 52 l4 4 l4 -4" fill="none"/>
-""", "θήκη βάρους (3D)")
+<rect x="26" y="82" width="68" height="14" rx="3" fill="#2b2d30"/>
+<rect x="22" y="76" width="8" height="20" rx="2" fill="#17191b"/><rect x="90" y="76" width="8" height="20" rx="2" fill="#17191b"/>
+<rect x="34" y="74" width="52" height="8" fill="#b7bec6"/>
+<rect x="44" y="68" width="32" height="6" fill="#3a3c40"/>
+<path d="M44 68 L76 68 L104 40 L104 34 L94 34 L84 46 L36 46 L26 34 L16 34 L16 40 Z" fill="#7d9cac" stroke="#4f6b79"/>
+<path d="M94 88 q10 0 20 -4" stroke="#c0392b" stroke-width="2" fill="none"/>
+<path d="M94 90 q10 2 20 0" stroke="#222" stroke-width="2" fill="none"/>
+""", "θήκη + καπάκι ποδιού")
+
+I["antiolisthitika"] = svg("""
+<rect x="14" y="24" width="92" height="70" rx="6" fill="#fff"/>
+""" + "".join(f'<circle cx="{34+c*26}" cy="{44+r*28}" r="10" fill="#e6e8ea" stroke="#b9bec3"/>' for r in range(2) for c in range(3)) + """
+""", "αντιολισθητικά")
 
 I["tie_wraps"] = svg("""
 """ + "".join(
