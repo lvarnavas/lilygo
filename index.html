@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Εγκατάσταση σε ψυγείο 3D</title>
-<meta name="claude:search" content="Διαδραστικό τρισδιάστατο μοντέλο εγκατάστασης μιας συσκευής παρακολούθησης σε επαγγελματικό ψυγείο-βιτρίνα ή οριζόντιο καταψύκτη. Ο χρήστης γυρίζει το μοντέλο, ακολουθεί 8 βήματα εγκατάστασης, πατά τα εξαρτήματα για πληροφορίες και δοκιμάζει προσομοίωση βάρους αποθέματος και θερμοκρασίας. Μοιάζει με διαδραστικό εγχειρίδιο συναρμολόγησης.">
+<meta name="claude:search" content="Διαδραστικό τρισδιάστατο μοντέλο εγκατάστασης μιας συσκευής παρακολούθησης σε επαγγελματικό ψυγείο-βιτρίνα ή οριζόντιο καταψύκτη. Ο χρήστης γυρίζει το μοντέλο, ακολουθεί 7 βήματα εγκατάστασης, πατά τα εξαρτήματα για πληροφορίες και δοκιμάζει προσομοίωση βάρους αποθέματος και θερμοκρασίας. Μοιάζει με διαδραστικό εγχειρίδιο συναρμολόγησης.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
 .kinds button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <header>
- <div><h1>Η εγκατάσταση, σε 3D</h1><p>Γύρισε το μοντέλο, πάτα σε κάθε εξάρτημα για να δεις τι είναι και πού το βρίσκεις, και ακολούθησε τα 8 βήματα.</p></div>
+ <div><h1>Η εγκατάσταση, σε 3D</h1><p>Γύρισε το μοντέλο, πάτα σε κάθε εξάρτημα για να δεις τι είναι και πού το βρίσκεις, και ακολούθησε τα 7 βήματα. Όλα τα ηλεκτρονικά και οι κεραίες είναι μέσα σε ένα κουτί.</p></div>
  <div class="kinds" role="group" aria-label="Τύπος συσκευής"><button id="k-up" aria-pressed="true">Ψυγείο-βιτρίνα</button><button id="k-chest" aria-pressed="false">Οριζόντιος καταψύκτης</button></div>
 </header>
 
@@ -50,7 +50,7 @@ aside{display:grid;gap:12px}
 .card{background:var(--panel);border-radius:18px;padding:18px}
 .card h2{font-size:30px;margin:2px 0 8px}
 .small{font-size:13px;color:var(--mute);margin:0}
-.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:14px 0 12px}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 12px}
 .steps button{height:12px;border:0;border-radius:6px;background:var(--line);cursor:pointer;padding:0}
 .steps button[aria-current=true]{background:var(--acc)}
 .steps button.done{background:var(--ink);opacity:.45}
@@ -82,14 +82,14 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
   <div class="tools">
    <button id="t-tags" aria-pressed="true">Ετικέτες</button>
    <button id="t-xray" aria-pressed="false">Ακτινογραφία</button>
-   <button id="t-lift" aria-pressed="false">Ανύψωση και άνοιγμα</button>
+   <button id="t-lift" aria-pressed="false">Ανύψωση</button>
    <button id="t-door" aria-pressed="false">Άνοιγμα πόρτας</button>
    <button id="t-home">Αρχική όψη</button>
   </div>
  </section>
  <aside>
   <div class="card">
-   <p class="small" id="st-n">Βήμα 1 από 8</p>
+   <p class="small" id="st-n">Βήμα 1 από 7</p>
    <h2 id="st-t">Έλεγξε υλικό και θέση</h2>
    <p id="st-x"></p>
    <div class="steps" id="steps" role="group" aria-label="Βήματα"></div>
@@ -143,30 +143,27 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 {
 const $=s=>document.querySelector(s);
 const P={
- lte:{n:'Κεραία LTE',w:'Μαγνητική κεραία 4G με καλώδιο 3 m και βύσμα SMA. Κάθεται στην οροφή, μακριά από το μέταλλο που κρύβει το σήμα.',b:'Xpatit.gr · Teltonika 003R-00284 · €8,70',r:'Τουλάχιστον 20 cm μακριά από την κεραία GPS.',tag:1},
- gps:{n:'Κεραία GPS (ενεργή)',w:'Επίπεδη κεραία με ενισχυτή και καλώδιο 5 m. Η επίπεδη πλευρά κοιτάει προς τα πάνω.',b:'Xpatit.gr ή Hellas Digital · MikroTik ACGPSA · ~€8,30',r:'Πριν την αγοράσεις, μέτρα αν η υποδοχή GPS της πλακέτας δίνει περίπου 3 V.',tag:1},
- ant:{n:'Καλώδια κεραιών',w:'Το καλώδιο κάθε κεραίας κατεβαίνει στο πλάι της συσκευής και βιδώνει στο βύσμα SMA πάνω στο κουτί.',b:'Έρχονται μαζί με τις κεραίες',r:'Χαλαρή κουλούρα για ό,τι περισσεύει. Ποτέ κόψιμο ή κατάσφιξη.'},
- box:{n:'Κουτί 150×110',w:'Μέσα: η πλακέτα LilyGO T-SIM7670G-S3, η μπαταρία 18650 και ένα σακουλάκι silica gel.',b:'Το έχεις ήδη',r:'Μακριά από τον συμπιεστή, σε σημείο κάτω από 40°C.',tag:1},
- sma:{n:'Βύσματα SMA',w:'Δύο καλωδιάκια u.FL → SMA female 15 cm. Η μικρή άκρη κουμπώνει στην πλακέτα, η άλλη βιδώνει στην πάνω πλευρά του κουτιού σαν πρίζα.',b:'Hellas Digital · MikroTik ACSMAUFL · €8,49 το τεμάχιο',r:'Παντού SMA, όχι RP-SMA. Σφίξιμο με το χέρι.'},
- glands:{n:'Στυπιοθλίπτες PG-07',w:'Στεγανές βιδωτές είσοδοι στην κάτω πλευρά για τον αισθητήρα θερμοκρασίας, τη ζυγαριά και την τροφοδοσία.',b:'GRobotronics · €0,20 το τεμάχιο',r:'Τρύπα περίπου 12,5 mm, καλώδια 3,5–6 mm. Πάντα από κάτω.'},
- mount:{n:'Στερέωση κουτιού',w:'Λωρίδες Dual Lock σε ανοξείδωτο ή πλαστικό, μαγνήτες-πέλματα σε βαμμένη λαμαρίνα. Το βρίσκεις με έναν μαγνήτη ψυγείου.',b:'3M Dual Lock SJ3550 · Magnitech Φ20 M4 €5,35 (Skroutz)',r:'Καθάρισμα με ισοπροπυλική και 24 ώρες αναμονή πριν το φορτίο.'},
- probe:{n:'Αισθητήρας DS18B20',w:'Στο μεσαίο ράφι, μέσα σε μικρό κλειστό μπουκαλάκι με υγρό. Έτσι μετράει τη θερμοκρασία των προϊόντων και όχι τις στιγμιαίες αλλαγές του αέρα.',b:'Τον έχεις ήδη',r:'Όχι πάνω σε τοίχωμα, στον εξατμιστή ή κοντά στην πόρτα.',tag:1},
- gasket:{n:'Πέρασμα από το λάστιχο',w:'Το καλώδιο του αισθητήρα βγαίνει από το λάστιχο της πόρτας ή του καπακιού, στη μεριά των μεντεσέδων.',b:'Λεπτό πλακέ καλώδιο 3 αγωγών, μόνο για το σημείο του λάστιχου',r:'Καμία τρύπα στο τοίχωμα: μέσα περνούν σωλήνες ψυκτικού.',tag:1},
- platform:{n:'Πλατφόρμα',w:'Δύο πλάκες θαλάσσιο κόντρα πλακέ 18 mm, 2–3 cm μεγαλύτερες από τη βάση. Η κάτω έχει προέκταση για το κουτάκι του HX711.',b:'Κατάστημα ξυλείας, κομμένο στα μέτρα',r:'Αλφάδιασμα με σφήνες, ώστε και οι 4 αισθητήρες να σηκώνουν βάρος.'},
- cells:{n:'Αισθητήρες βάρους 50 kg',w:'Τέσσερις, ένας κάτω από κάθε πόδι, σε τυπωμένες θήκες βιδωμένες στην κάτω πλάκα. Το βάρος τους κρατάει στη θέση τους.',b:'Τους έχεις ήδη',r:'Καμία κόλλα. Συσκευή και προϊόντα μαζί κάτω από ~160 kg.',tag:1},
- hx:{n:'HX711 σε κουτάκι',w:'Κοντά στους αισθητήρες, σε στεγανό κουτάκι πάνω στην κάτω πλάκα. Ένα θωρακισμένο καλώδιο 4×0,22 πάει στο κυρίως κουτί.',b:'GRobotronics · κουτάκι Gainta G201',r:'Η θωράκιση πάει στο GND μόνο στη μεριά του κυρίως κουτιού.',tag:1},
- power:{n:'Τροφοδοσία 5 V / 2 A',w:'Το τροφοδοτικό μπαίνει στην πρίζα. Στο κουτί το καλώδιο μπαίνει από υποδοχή USB-C τοιχώματος ή από στεγανή τρύπα.',b:'Υποδοχή: Hellas Digital · Adafruit 4218 · €18,60 (προαιρετικό)',r:'Το τροφοδοτικό ποτέ μέσα στο κουτί.',tag:1},
- grille:{n:'Γρίλια συμπιεστή',w:'Από εδώ αναπνέει ο συμπιεστής. Η πλατφόρμα ανεβάζει τη συσκευή 4–5 cm.',b:'',r:'Ούτε η πλατφόρμα ούτε τα καλώδια κλείνουν τη γρίλια.',tag:1}
+ box:{n:'Κουτί 150×110',w:'Όλα σε ένα κουτί: η πλακέτα LilyGO, η μπαταρία 18650, το HX711 και οι δύο κεραίες, κολλημένες στα εσωτερικά τοιχώματα. Απ\' έξω δεν φαίνεται καμία κεραία.',b:'Το έχεις ήδη',r:'Στο πλάι, προς τα πίσω και χαμηλά, μακριά από τον συμπιεστή.',tag:1},
+ lte:{n:'Κεραία LTE (μέσα στο κουτί)',w:'Η κεραία που ήρθε με την πλακέτα, κολλημένη με διπλή ταινία στην εσωτερική πλευρά του καπακιού, δηλαδή στην πλευρά που κοιτάει μακριά από τη λαμαρίνα, περίπου 6 cm από αυτήν.',b:'Έρχεται μαζί με την πλακέτα',r:'Πριν τη στερέωση, μέτρα το σήμα. Αν το AT+CSQ βγει κάτω από 10, βάλε εξωτερική κεραία (εναλλακτική λύση στον οδηγό).'},
+ gps:{n:'Κεραία GPS (μέσα στο κουτί)',w:'Η μικρή κεραμική κεραία της πλακέτας, κολλημένη στην εσωτερική πάνω πλευρά, με την επίπεδη πλευρά προς τα πάνω.',b:'Έρχεται μαζί με την πλακέτα',r:'Μέσα σε κατάστημα συχνά δεν πιάνει, και δεν πειράζει: η θέση βγαίνει από τις κεραίες κινητής, τα Wi-Fi και την καταχώρηση με το κινητό.'},
+ hx:{n:'HX711 (μέσα στο κουτί)',w:'Μικρή πλακέτα που «διαβάζει» τους αισθητήρες βάρους. Αυτοί δίνουν σήμα λίγων χιλιοστών του volt, που η πλακέτα LilyGO δεν μπορεί να μετρήσει. Το HX711 το ενισχύει, το μετατρέπει σε αριθμό και τον στέλνει στην LilyGO με 2 καλώδια.',b:'Το έχεις ήδη (μωβ, dual-channel)',r:'Τροφοδοσία 3,3 V από την πλακέτα.'},
+ glands:{n:'3 στυπιοθλίπτες PG-07',w:'Στεγανές είσοδοι στην κάτω πλευρά: αισθητήρας θερμοκρασίας, καλώδιο ζυγαριάς, τροφοδοσία. Αυτά είναι όλα τα καλώδια της εγκατάστασης.',b:'GRobotronics · €0,20 το τεμάχιο',r:'Τρύπα περίπου 12,5 mm. Πάντα από κάτω, για να μη μπαίνει νερό.'},
+ mount:{n:'Στερέωση κουτιού',w:'Λωρίδες Dual Lock σε ανοξείδωτο ή πλαστικό, μαγνήτες-πέλματα σε βαμμένη λαμαρίνα. Το υλικό το βρίσκεις με έναν μαγνήτη ψυγείου.',b:'3M Dual Lock SJ3550 · Magnitech Φ20 M4 €5,35 (Skroutz)',r:'Καθάρισμα με ισοπροπυλική και 24 ώρες αναμονή πριν το φορτίο.'},
+ probe:{n:'Αισθητήρας DS18B20',w:'Στο μεσαίο ράφι, μέσα σε μικρό κλειστό μπουκαλάκι με υγρό, ώστε να μετράει τη θερμοκρασία των προϊόντων και όχι τις στιγμιαίες αλλαγές του αέρα.',b:'Τον έχεις ήδη',r:'Όχι πάνω σε τοίχωμα, στον εξατμιστή ή κοντά στην πόρτα.',tag:1},
+ gasket:{n:'Πέρασμα από το λάστιχο',w:'Το καλώδιο βγαίνει χαμηλά από το λάστιχο, στη μεριά των μεντεσέδων, και τρέχει στο κάτω μέρος του πλαϊνού ως το κουτί, με αυτοκόλλητα κλιπ.',b:'Λεπτό πλακέ καλώδιο 3 αγωγών, μόνο για το σημείο του λάστιχου',r:'Καμία τρύπα στο τοίχωμα: μέσα περνούν σωλήνες ψυκτικού.',tag:1},
+ cells:{n:'4 βάσεις βάρους',w:'Μία κάτω από κάθε πόδι: τυπωμένη «κούπα» με έναν αισθητήρα 50 kg μέσα. Ανασηκώνεις κάθε γωνία και τη βάζεις από κάτω. Χωρίς ξύλα, χωρίς κόλλα, και η συσκευή ανεβαίνει μόνο ~3 cm.',b:'Αισθητήρες: τους έχεις ήδη · κούπες: 3D εκτύπωση σε PETG',r:'Συσκευή και προϊόντα μαζί κάτω από ~160 kg. Για συσκευές με ρόδες, πλατφόρμα (στον οδηγό).',tag:1},
+ junction:{n:'Σημείο ένωσης',w:'Πίσω και κάτω από τη συσκευή, τα 12 λεπτά καλώδια των 4 αισθητήρων ενώνονται σε ένα. Από εκεί ένα θωρακισμένο καλώδιο 4 αγωγών ανεβαίνει στο κουτί.',b:'Καλώδιο συναγερμού θωρακισμένο 4×0,22 · ηλεκτρολογικό ή Skroutz',r:'Κολλητήρι και θερμοσυστελλόμενο σε κάθε ένωση. Αν η ζυγαριά δείχνει ανάποδα, αλλάζεις μεταξύ τους τα A+ και A−.',tag:1},
+ power:{n:'Τροφοδοσία 5 V / 2 A',w:'Ένας φορτιστής USB στην ίδια πρίζα με τη συσκευή. Το καλώδιο κατεβαίνει πίσω από τη συσκευή.',b:'Ένας καλός φορτιστής κινητού',r:'Το τροφοδοτικό ποτέ μέσα στο κουτί.',tag:1},
+ grille:{n:'Γρίλια συμπιεστή',w:'Από εδώ αναπνέει ο συμπιεστής.',b:'',r:'Ούτε οι βάσεις ούτε τα καλώδια την κλείνουν.',tag:1}
 };
 const S=[
- {t:'Έλεγξε υλικό και θέση',x:'Με έναν μαγνήτη ψυγείου βρες αν το πλάι είναι λαμαρίνα. Άγγιξε το πλάι και διάλεξε σημείο δροσερό, μακριά από τον συμπιεστή και τη γρίλια.',f:['mount','grille'],v:'side'},
- {t:'Στήσε την πλατφόρμα',x:'Βίδωσε τις 4 θήκες στην κάτω πλάκα, ακριβώς κάτω από τα πόδια. Βάλε μέσα τους αισθητήρες, από πάνω την πάνω πλάκα, και αλφάδιασε.',f:['platform','cells'],v:'base',ex:1},
- {t:'Σύνδεσε τη ζυγαριά',x:'Οι 4 αισθητήρες ενώνονται σε κύκλο και πάνε στο HX711, μέσα στο κουτάκι πάνω στην κάτω πλάκα.',f:['hx','cells'],v:'base',ex:1},
- {t:'Κατέβασε τη συσκευή',x:'Η συσκευή κάθεται στην πάνω πλάκα, με κάθε πόδι πάνω από έναν αισθητήρα. Έλεγξε ότι η πόρτα ανοίγει και ότι η γρίλια είναι ελεύθερη.',f:['platform','grille'],v:'front'},
- {t:'Κρέμασε το κουτί',x:'Dual Lock ή μαγνήτες στο πλάι, πάνω από 20 cm από το πάτωμα. Οι στυπιοθλίπτες κοιτάνε προς τα κάτω.',f:['box','mount','glands'],v:'side'},
- {t:'Βάλε τις κεραίες',x:'LTE και GPS στην οροφή, τουλάχιστον 20 cm η μία από την άλλη. Τα καλώδια κατεβαίνουν στο πλάι και βιδώνουν στα SMA.',f:['lte','gps','ant','sma'],v:'top'},
- {t:'Πέρασε τον αισθητήρα θερμοκρασίας',x:'Μπουκαλάκι με υγρό στο μεσαίο ράφι ή στο καλάθι. Το καλώδιο βγαίνει από το λάστιχο στη μεριά των μεντεσέδων.',f:['probe','gasket'],v:'front',xr:1},
- {t:'Τροφοδοσία και έλεγχοι',x:'Σύνδεσε το τροφοδοτικό, βαθμονόμησε με γνωστό βάρος (π.χ. 2 μπουκάλια νερό των 5 λίτρων) και κάνε δοκιμή διακοπής ρεύματος.',f:['power','glands','box'],v:'home'}
+ {t:'Μέτρα σήμα στο σημείο',x:'Με τις κεραίες ήδη μέσα στο κουτί, κράτα το κουτί εκεί που θα μπει και μέτρα το σήμα (AT+CSQ). Από 15 και πάνω είναι καλό, από 10 ως 14 αρκετό. Με έναν μαγνήτη βρες αν το πλάι είναι λαμαρίνα.',f:['box','mount'],v:'side'},
+ {t:'Ετοίμασε το κουτί',x:'Πλακέτα, μπαταρία και HX711 μέσα. Η κεραία LTE κολλάει στο καπάκι, η GPS στην πάνω πλευρά. Τρεις στυπιοθλίπτες στην κάτω πλευρά.',f:['box','lte','gps','hx'],v:'box',bx:1},
+ {t:'Βάλε τις βάσεις βάρους',x:'Ανασήκωσε κάθε γωνία λίγα εκατοστά και βάλε μία βάση κάτω από κάθε πόδι. Αλφάδιασε με τα ρυθμιζόμενα πόδια, ώστε και οι 4 να σηκώνουν βάρος.',f:['cells'],v:'base',ex:1},
+ {t:'Ένωσε τους αισθητήρες',x:'Τα καλώδια των 4 βάσεων πάνε στο σημείο ένωσης, πίσω και κάτω. Από εκεί ένα θωρακισμένο καλώδιο 4 αγωγών ανεβαίνει στο HX711 μέσα στο κουτί.',f:['junction','cells'],v:'back'},
+ {t:'Στερέωσε το κουτί',x:'Στο πλάι, προς τα πίσω και χαμηλά, με Dual Lock ή μαγνήτες. Οι στυπιοθλίπτες κοιτάνε κάτω.',f:['box','mount','glands'],v:'side'},
+ {t:'Πέρασε τον αισθητήρα θερμοκρασίας',x:'Μπουκαλάκι με υγρό στο μεσαίο ράφι ή στο καλάθι. Το καλώδιο βγαίνει χαμηλά από το λάστιχο, στη μεριά των μεντεσέδων, και πάει κρυφά ως το κουτί.',f:['probe','gasket'],v:'front',xr:1},
+ {t:'Τροφοδοσία και έλεγχοι',x:'Φορτιστής στην πρίζα. Βαθμονόμησε με γνωστό βάρος (π.χ. 2 μπουκάλια νερό των 5 λίτρων) και κάνε δοκιμή διακοπής ρεύματος.',f:['power','glands','box'],v:'home'}
 ];
 const ids=Object.keys(P);
 $('#grid').innerHTML=ids.map(k=>`<button data-p="${k}"><b>${P[k].n}</b><span>${P[k].b||'Μέρος της συσκευής'}</span></button>`).join('');
@@ -187,7 +184,7 @@ Object.assign(sun.shadow.camera,{left:-2,right:2,top:3,bottom:-1.2,near:.5,far:1
 const fill=new T.DirectionalLight(0xdfe8ff,.35);fill.position.set(-3,2,-1);sc.add(fill);
 
 const mk=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.1},o||{}));
-const M={body:mk(0xf3f4f5,{roughness:.35,metalness:.3}),dark:mk(0x2a2d31,{roughness:.6}),wood:mk(0xc89f69,{roughness:.85}),petg:mk(0xeeede6),steel:mk(0xb7bec6,{metalness:.85,roughness:.3}),abs:mk(0xd7d8da,{roughness:.7}),glass:mk(0xcfe8f5,{transparent:true,opacity:.2,roughness:.05,metalness:.2,depthWrite:false}),wire:mk(0xc6cbd0,{metalness:.6,roughness:.35}),black:mk(0x17191b,{roughness:.45}),gold:mk(0xd7a531,{metalness:.9,roughness:.25}),pcb:mk(0x1d6b3a),bat:mk(0x2f62b0,{roughness:.35}),vial:mk(0xffffff,{transparent:true,opacity:.8}),sign:mk(0xff4a1c,{emissive:0xff4a1c,emissiveIntensity:.25}),gasket:mk(0x3a3f44),white:mk(0xfafafa),cable:mk(0x1b1c1e,{roughness:.6}),red:mk(0xb3261e)};
+const M={body:mk(0xf3f4f5,{roughness:.35,metalness:.3}),dark:mk(0x2a2d31,{roughness:.6}),wood:mk(0xc89f69,{roughness:.85}),petg:mk(0xeeede6),steel:mk(0xb7bec6,{metalness:.85,roughness:.3}),abs:mk(0xd7d8da,{roughness:.7}),glass:mk(0xcfe8f5,{transparent:true,opacity:.2,roughness:.05,metalness:.2,depthWrite:false}),wire:mk(0xc6cbd0,{metalness:.6,roughness:.35}),black:mk(0x17191b,{roughness:.45}),gold:mk(0xd7a531,{metalness:.9,roughness:.25}),pcb:mk(0x1d6b3a),bat:mk(0x2f62b0,{roughness:.35}),vial:mk(0xffffff,{transparent:true,opacity:.8}),sign:mk(0xff4a1c,{emissive:0xff4a1c,emissiveIntensity:.25}),gasket:mk(0x3a3f44),white:mk(0xfafafa),cable:mk(0x1b1c1e,{roughness:.6}),red:mk(0xb3261e),hx:mk(0x6b3fa0),ceramic:mk(0xc9b37e,{roughness:.4})};
 const drink=[0xd62828,0x2a9d8f,0xf4a261,0x264653,0xe9c46a,0x8ab17d,0x6d597a].map(c=>mk(c,{roughness:.28,metalness:.05}));
 const frozen=[0x4d9de0,0xe15554,0xf7f7f7,0x3bb273,0xe1bc29,0x7768ae].map(c=>mk(c,{roughness:.6}));
 const floorM=mk(0xddd6cc,{roughness:.95}),wallM=mk(0xf6f4f0,{roughness:.95});
@@ -197,29 +194,26 @@ function theme(){floorM.color.setStyle(getComputedStyle($('#pf')).backgroundColo
 theme();new MutationObserver(theme).observe(document.documentElement,{attributes:true});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
 
 const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(a,b,h,s)=>new T.CylinderGeometry(a,b,h,s||20);
-let world,app,stat,links,door,lid,boxLid,boxShell=[],bodyM=[],products=[],parts={},pick=[],dims,views,kind='up',maxP=1;
+let world,app,stat,links,door,lid,boxLid,boxShell=[],products=[],parts={},pick=[],dims,views,kind='up',maxP=1;
 function add(par,g,m,p,id,shadow){const me=new T.Mesh(g,id?m.clone():m);me.position.set(p[0],p[1],p[2]);me.castShadow=shadow!==false;me.receiveShadow=true;par.add(me);if(id){me.userData.part=id;(parts[id]=parts[id]||[]).push(me);pick.push(me)}return me}
 function tube(par,pts,id,r,m){const c=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0],p[1],p[2])),false,'centripetal');return add(par,new T.TubeGeometry(c,pts.length*24,r||.0045,8,false),m||M.cable,[0,0,0],id)}
 
 function build(k){
  kind=k;
  if(world){sc.remove(world);world.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.userData.part)o.material.dispose()})}
- world=new T.Group();sc.add(world);parts={};pick=[];products=[];bodyM=[];boxShell=[];door=lid=null;
+ world=new T.Group();sc.add(world);parts={};pick=[];products=[];boxShell=[];door=lid=null;
  const up=k==='up',W=up?.62:1.0,D=up?.64:.66,H=up?1.85:.86;
- const PL=.018,CG=.022,Y0=PL*2+CG,yb=Y0+.03,top=yb+H,ext=.17,wz=-D/2-.22;
+ const CUP=.033,yb=CUP+.03,top=yb+H,wz=-D/2-.22;
  dims={W,D,H,top};
  wall.position.set(0,2,wz);
  stat=new T.Group();app=new T.Group();links=new T.Group();world.add(stat,app,links);
- // platform
- add(stat,box(W+.06+ext,PL,D+.06),M.wood,[ext/2,PL/2,0],'platform');
- add(app,box(W+.06,PL,D+.06),M.wood,[0,PL+CG+PL/2,0],'platform');
  const cx=W/2-.06,cz=D/2-.06,co=[[cx,cz],[-cx,cz],[cx,-cz],[-cx,-cz]];
- const hx=[W/2+.03+ext/2,PL+.016,D/2-.13];
- co.forEach(([x,z])=>{add(stat,box(.052,.006,.052),M.petg,[x,PL+.003,z],'cells');add(stat,box(.034,.015,.034),M.steel,[x,PL+.0135,z],'cells');add(stat,cyl(.007,.007,.004),M.steel,[x,PL+.023,z],'cells');add(app,cyl(.021,.025,.03),M.dark,[x,Y0+.015,z]);
-  tube(stat,[[x,PL+.004,z],[(x+hx[0])/2,PL+.003,(z+hx[2])/2],[hx[0]-.033,PL+.006,hx[2]]],'hx',.0022,M.red)});
- add(stat,box(.064,.032,.058),M.abs,hx,'hx');
+ const J=[W/2-.13,.009,-D/2+.07];
+ add(stat,box(.06,.018,.04),M.abs,J,'junction');
+ co.forEach(([x,z])=>{add(stat,cyl(.046,.05,.008),M.petg,[x,.004,z],'cells');add(stat,box(.034,.015,.034),M.steel,[x,.0155,z],'cells');add(stat,cyl(.034,.036,.01),M.petg,[x,.028,z],'cells');add(app,cyl(.021,.025,.03),M.dark,[x,CUP+.015,z]);
+  tube(stat,[[x+.03,.004,z],[(x+J[0])/2,.004,(z+J[2])/2],[J[0],.004,J[2]+.01]],'junction',.0022,M.red)});
  const boxX=W/2+.041;let yBox,zBox,lv2;
- const B=t=>{const m=add(app,t[0],t[1],t[2],t[3]);bodyM.push(m);return m};
+ const B=a=>add(app,a[0],a[1],a[2]);
  if(up){
   const t=.035;
   B([box(t,H,D),M.body,[-W/2+t/2,yb+H/2,0]]);B([box(t,H,D),M.body,[W/2-t/2,yb+H/2,0]]);B([box(W,H,t),M.body,[0,yb+H/2,-D/2+t/2]]);B([box(W,t,D),M.body,[0,top-t/2,0]]);B([box(W,.2,D-.02),M.body,[0,yb+.1,-.01]]);
@@ -232,18 +226,15 @@ function build(k){
    for(let a=0;a<6;a++)for(let b=0;b<4;b++){if(i===2&&a===5&&b===3)continue;const m=add(app,cyl(.027,.027,.18),drink[(a+b+i)%7],[-W/2+t+.06+a*sx,y+.094,-D/2+t+.07+b*szz]);add(m,cyl(.012,.012,.03),M.white,[0,.1,0]).castShadow=false;products.push(m)}});
   const px=-W/2+t+.06+5*sx,pz=-D/2+t+.07+3*szz;
   add(app,cyl(.022,.022,.07),M.vial,[px,lv2+.04,pz],'probe');add(app,cyl(.0035,.0035,.06),M.steel,[px,lv2+.06,pz],'probe');
-  door=new T.Group();door.position.set(W/2,0,D/2);app.add(door);door.userData.open=1.35;door.userData.axis='y';
+  door=new T.Group();door.position.set(W/2,0,D/2);app.add(door);door.userData.open=1.35;
   const dh=it-ib+.14,dy=(ib+it)/2;
   add(door,box(W,.035,.035),M.dark,[-W/2,dy+dh/2,.018]);add(door,box(W,.035,.035),M.dark,[-W/2,dy-dh/2,.018]);add(door,box(.035,dh,.035),M.dark,[-W+.018,dy,.018]);add(door,box(.035,dh,.035),M.dark,[-.018,dy,.018]);
   add(door,box(W-.06,dh-.06,.006),M.glass,[-W/2,dy,.018],null,false);add(door,box(.016,.42,.024),M.steel,[-W+.055,dy,.05]);
-  add(app,box(.012,.08,.012),M.gasket,[W/2-.006,lv2+.04,D/2+.004],'gasket');
-  yBox=yb+.62;zBox=-.06;
-  tube(app,[[px,lv2+.09,pz],[px+.04,lv2+.07,D/2-.05],[W/2-.012,lv2+.045,D/2-.006],[W/2+.009,lv2+.035,D/2+.004],[W/2+.009,lv2-.12,D/2-.03],[W/2+.009,yBox-.08,zBox+.13],[boxX,yBox-.13,zBox+.07],[boxX,yBox-.072,zBox+.045]],'probe',.003);
-  const L=[-.14,top,-.17],G=[.13,top,-.01];
-  antennas(L,G);
-  tube(app,[[L[0]+.03,top+.006,L[2]],[W/2-.03,top+.005,L[2]],[W/2+.008,top-.02,L[2]],[W/2+.008,yBox+.2,L[2]],[W/2+.008,yBox+.12,zBox-.04],[boxX,yBox+.1,zBox-.03],[boxX,yBox+.067,zBox-.03]],'ant');
-  tube(app,[[G[0]+.024,top+.006,G[2]],[W/2-.03,top+.005,G[2]],[W/2+.008,top-.02,G[2]],[W/2+.008,yBox+.2,G[2]],[W/2+.008,yBox+.12,zBox+.04],[boxX,yBox+.1,zBox+.03],[boxX,yBox+.067,zBox+.03]],'ant');
-  views={home:[[2.7,2.0,3.1],[.15,1.0,0]],side:[[W/2+1.5,yBox+.45,zBox+.95],[W/2+.04,yBox,zBox]],base:[[1.0,.55,1.15],[.15,.05,0]],front:[[1.0,lv2+.45,D/2+2.0],[.1,lv2,0]],top:[[.95,top+.85,1.0],[0,top,-.08]]};
+  const gy=ib+.01;
+  add(app,box(.012,.07,.012),M.gasket,[W/2-.006,gy,D/2+.004],'gasket');
+  yBox=yb+.3;zBox=-D/2+.12;
+  tube(app,[[px,lv2+.09,pz],[px+.03,lv2+.06,D/2-.05],[W/2-.05,lv2-.2,D/2-.05],[W/2-.03,gy+.02,D/2-.04],[W/2-.008,gy,D/2-.004],[W/2+.009,gy-.01,D/2+.002],[W/2+.009,yb+.17,D/2-.05],[W/2+.009,yb+.16,0],[W/2+.012,yb+.17,zBox+.12],[boxX,yb+.19,zBox+.07],[boxX,yBox-.072,zBox+.045]],'probe',.003);
+  views={home:[[2.7,2.0,3.1],[.15,1.0,0]],side:[[W/2+1.4,yBox+.45,zBox+1.05],[W/2+.04,yBox,zBox]],box:[[W/2+.42,yBox+.16,zBox+.3],[W/2+.04,yBox,zBox]],base:[[1.0,.45,1.15],[.1,.03,0]],back:[[W/2+.95,.45,.15],[W/2-.12,.02,-D/2+.07]],front:[[1.0,lv2+.25,D/2+2.0],[.1,lv2-.2,0]]};
  }else{
   const t=.05;
   B([box(W,H,t),M.body,[0,yb+H/2,D/2-t/2]]);B([box(W,H,t),M.body,[0,yb+H/2,-D/2+t/2]]);B([box(t,H,D-2*t),M.body,[-W/2+t/2,yb+H/2,0]]);B([box(t,H,D-2*t),M.body,[W/2-t/2,yb+H/2,0]]);B([box(W-2*t,.08,D-2*t),M.body,[0,yb+.04,0]]);
@@ -257,44 +248,40 @@ function build(k){
   const fx=(W-2*t-.12)/9,fz=(D-2*t-.12)/5;
   for(let l=0;l<2;l++)for(let a=0;a<10;a++)for(let b=0;b<6;b++){const m=add(app,box(.072,.1,.072),frozen[(a*3+b+l)%6],[-W/2+t+.06+a*fx,yb+.08+.05+l*.104,-D/2+t+.06+b*fz]);products.push(m)}
   const bx=W/2-t-.16,bz=-D/2+t+.14,by=top-.24;
-  add(app,box(.3,.006,.25),M.wire,[bx,by,bz]);[[-.15,0],[.15,0]].forEach(([dx])=>add(app,box(.004,.24,.25),M.wire,[bx+dx,by+.12,bz]));
+  add(app,box(.3,.006,.25),M.wire,[bx,by,bz]);[-.15,.15].forEach(dx=>add(app,box(.004,.24,.25),M.wire,[bx+dx,by+.12,bz]));
   const px=W/2-t-.1,pz=-D/2+t+.1;lv2=by;
   add(app,cyl(.022,.022,.07),M.vial,[px,by+.04,pz],'probe');add(app,cyl(.0035,.0035,.06),M.steel,[px,by+.06,pz],'probe');
   add(app,box(.06,.012,.012),M.gasket,[W/2-.08,top+.006,-D/2+.004],'gasket');
-  yBox=yb+.43;zBox=.03;
-  tube(app,[[px,by+.09,pz],[W/2-.08,top-.04,-D/2+t+.02],[W/2-.08,top+.012,-D/2+.006],[W/2-.08,top-.03,-D/2-.009],[W/2-.02,top-.14,-D/2-.009],[W/2+.009,top-.24,-D/2+.05],[W/2+.009,yBox-.1,zBox-.12],[boxX,yBox-.13,zBox+.02],[boxX,yBox-.072,zBox+.045]],'probe',.003);
-  const L=[-.3,rt,-D/2+.035],G=[.14,rt,-D/2+.035];
-  antennas(L,G);
-  tube(app,[[L[0]+.03,rt+.005,-D/2+.01],[W/2-.03,rt+.005,-D/2+.01],[W/2+.008,top-.01,-D/2+.01],[W/2+.008,yBox+.2,-D/2+.04],[W/2+.008,yBox+.12,zBox-.05],[boxX,yBox+.1,zBox-.03],[boxX,yBox+.067,zBox-.03]],'ant');
-  tube(app,[[G[0]+.024,rt+.005,-D/2+.035],[W/2-.03,rt+.005,-D/2+.045],[W/2+.008,top-.01,-D/2+.06],[W/2+.008,yBox+.2,-D/2+.1],[W/2+.008,yBox+.12,zBox+.04],[boxX,yBox+.1,zBox+.03],[boxX,yBox+.067,zBox+.03]],'ant');
-  views={home:[[2.6,1.6,2.6],[.15,.45,0]],side:[[W/2+1.4,yBox+.45,zBox+.95],[W/2+.04,yBox,zBox]],base:[[1.2,.5,1.25],[.2,.05,0]],front:[[.75,top+.7,.95],[.25,top-.15,-.15]],top:[[.7,top+.85,1.0],[0,top,-D/2+.05]]};
+  yBox=yb+.3;zBox=-D/2+.12;
+  tube(app,[[px,by+.09,pz],[W/2-.08,top-.04,-D/2+t+.02],[W/2-.08,top+.012,-D/2+.006],[W/2-.08,top-.03,-D/2-.009],[W/2-.03,yBox+.1,-D/2-.009],[W/2+.009,yBox-.04,-D/2+.02],[W/2+.012,yBox-.1,zBox-.02],[boxX,yBox-.11,zBox+.06],[boxX,yBox-.072,zBox+.045]],'probe',.003);
+  views={home:[[2.6,1.6,2.6],[.15,.45,0]],side:[[W/2+1.3,yBox+.45,zBox+1.05],[W/2+.04,yBox,zBox]],box:[[W/2+.42,yBox+.16,zBox+.3],[W/2+.04,yBox,zBox]],base:[[1.2,.45,1.25],[.2,.03,0]],back:[[W/2+.95,.45,.2],[W/2-.12,.02,-D/2+.07]],front:[[.75,top+.7,.95],[.25,top-.15,-.15]]};
  }
- // box on the side
+ // one box, everything inside
  const g=new T.Group();g.position.set(boxX,yBox,zBox);app.add(g);
  const sh=add(g,box(.062,.11,.15),M.abs,[-.004,0,0],'box');sh.material.transparent=true;boxShell.push(sh);
- add(g,box(.002,.036,.11),M.pcb,[-.03,.018,0],'box');add(g,box(.004,.018,.026),M.steel,[-.028,.022,-.03],'box');add(g,box(.004,.024,.024),M.steel,[-.028,.02,.025],'box');
- const bt=add(g,cyl(.009,.009,.065),M.bat,[-.026,-.028,0],'box');bt.rotation.x=Math.PI/2;add(g,box(.01,.02,.03),M.white,[-.02,-.03,.055],'box');
+ add(g,box(.002,.036,.11),M.pcb,[-.03,.022,0],'box');add(g,box(.004,.018,.026),M.steel,[-.028,.026,-.03],'box');add(g,box(.004,.024,.024),M.steel,[-.028,.024,.025],'box');
+ const bt=add(g,cyl(.009,.009,.065),M.bat,[-.026,-.022,-.025],'box');bt.rotation.x=Math.PI/2;
+ add(g,box(.002,.02,.034),M.hx,[-.03,-.03,.045],'hx');
+ add(g,box(.004,.026,.026),M.ceramic,[-.012,.051,.035],'gps');
+ tube(g,[[-.028,.03,.0],[-.02,.045,.02],[-.012,.049,.035]],'gps',.0012);
  boxLid=new T.Group();boxLid.position.set(.031,-.055,0);g.add(boxLid);const ld=add(boxLid,box(.008,.11,.15),M.abs,[0,.055,0],'box');ld.material.transparent=true;boxShell.push(ld);
+ add(boxLid,box(.0015,.022,.1),M.black,[-.005,.07,-.01],'lte');
+ tube(g,[[-.028,.035,-.04],[-.005,.04,-.05],[.025,.015,-.06]],'lte',.0012);
  [-1,1].forEach(s=>add(app,box(.006,.08,.025),M.dark,[W/2+.003,yBox,zBox+s*.045],'mount'));
- [-1,1].forEach(s=>{add(app,cyl(.0035,.0035,.014),M.gold,[boxX,yBox+.062,zBox+s*.03],'sma');add(app,cyl(.0055,.0055,.004,6),M.gold,[boxX,yBox+.057,zBox+s*.03],'sma')});
  [.045,0,-.045].forEach(z=>{add(app,cyl(.0065,.0065,.012),M.black,[boxX,yBox-.061,zBox+z],'glands');add(app,cyl(.0085,.0085,.004,6),M.black,[boxX,yBox-.057,zBox+z],'glands')});
- // links to static parts
- tube(links,[[hx[0],hx[1]+.016,hx[2]],[hx[0],.2,hx[2]-.03],[boxX+.03,yBox-.18,zBox+.01],[boxX,yBox-.072,zBox]],'hx');
- const sx=W/2+.5;
+ // the two other cables, both down behind the unit
+ tube(links,[[J[0]+.03,J[1],J[2]],[W/2+.02,.012,zBox],[boxX+.012,.1,zBox],[boxX,yBox-.072,zBox]],'junction');
+ const sx=W/2+.32;
  add(stat,box(.07,.11,.008),M.white,[sx,.32,wz+.004]);add(stat,box(.05,.07,.045),M.white,[sx,.32,wz+.03],'power');
- tube(links,[[boxX,yBox-.072,zBox-.045],[boxX+.012,yBox-.2,zBox-.08],[boxX+.04,.03,zBox-.17],[boxX+.07,.006,zBox-.35],[sx,.006,wz+.08],[sx,.12,wz+.03],[sx,.27,wz+.03]],'power');
+ tube(links,[[boxX,yBox-.072,zBox-.045],[boxX+.012,yBox-.17,zBox-.07],[boxX+.03,.02,zBox-.12],[sx,.006,wz+.08],[sx,.12,wz+.03],[sx,.27,wz+.03]],'power');
  maxP=products.length;
  $('#t-door').textContent=up?'Άνοιγμα πόρτας':'Άνοιγμα καπακιού';
  makeTags();applyFill();applyX();sim.set=up?4:-18;sim.a=sim.p=sim.set;
 }
-function antennas(L,G){
- add(app,cyl(.03,.032,.012),M.black,[L[0],L[1]+.006,L[2]],'lte');add(app,cyl(.0035,.006,.24),M.black,[L[0],L[1]+.13,L[2]],'lte');add(app,new T.SphereGeometry(.006,12,8),M.black,[L[0],L[1]+.252,L[2]],'lte');
- add(app,box(.047,.0125,.027),M.black,[G[0],G[1]+.0065,G[2]],'gps');
-}
 
 // state
 const st={tags:true,xray:false,lift:false,door:false,step:0,sel:null,hi:[]};
-function applyX(){M.body.transparent=st.xray;M.body.opacity=st.xray?.16:1;M.body.depthWrite=!st.xray;M.body.needsUpdate=true;boxShell.forEach(m=>{m.material.opacity=st.xray||st.lift?.28:1;m.material.depthWrite=!(st.xray||st.lift)})}
+function applyX(){M.body.transparent=st.xray;M.body.opacity=st.xray?.16:1;M.body.depthWrite=!st.xray;M.body.needsUpdate=true;const o=st.xray||st.lift||st.bx;boxShell.forEach(m=>{m.material.opacity=o?.25:1;m.material.depthWrite=!o})}
 function press(id,v){$(id).setAttribute('aria-pressed',v)}
 // tags
 let tagEls=[];
@@ -313,7 +300,7 @@ function focus(k){const c=centerOf(k);const dir=cam.position.clone().sub(ctl.tar
 function step(i){st.step=Math.max(0,Math.min(S.length-1,i));const s=S[st.step];$('#st-n').textContent=`Βήμα ${st.step+1} από ${S.length}`;$('#st-t').textContent=s.t;$('#st-x').textContent=s.x;
  document.querySelectorAll('#steps button').forEach((b,j)=>{b.setAttribute('aria-current',j===st.step);b.classList.toggle('done',j<st.step)});
  $('#prev').disabled=st.step===0;$('#next').textContent=st.step===S.length-1?'Από την αρχή':'Επόμενο';
- st.hi=s.f;st.lift=!!s.ex;st.xray=!!s.xr;press('#t-lift',st.lift);press('#t-xray',st.xray);applyX();show(s.f[0]);fly(...views[s.v])}
+ st.hi=s.f;st.lift=!!s.ex;st.xray=!!s.xr;st.bx=!!s.bx;press('#t-lift',st.lift);press('#t-xray',st.xray);applyX();show(s.f[0]);fly(...views[s.v])}
 // sim
 const sim={set:4,a:4,p:4,last:0};
 function applyFill(){const f=+$('#fill').value/100;$('#fill-v').textContent=Math.round(f*100)+'%';const n=Math.round(maxP*f);products.forEach((m,i)=>m.visible=i<n)}
@@ -346,7 +333,7 @@ function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;
  if(tw){const k=Math.min(1,(now-tw.s)/tw.d),e=ease(k);cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.t0,tw.t1,e);if(k>=1)tw=null}
  ctl.update();
  const ly=st.lift?.3:0;app.position.y+=(ly-app.position.y)*Math.min(1,dt*6);links.visible=app.position.y<.01;
- boxLid.rotation.z+=((st.lift?-1.25:0)-boxLid.rotation.z)*Math.min(1,dt*6);
+ boxLid.rotation.z+=((st.lift||st.xray||st.bx?-1.25:0)-boxLid.rotation.z)*Math.min(1,dt*6);
  if(door)door.rotation.y+=((st.door?door.userData.open:0)-door.rotation.y)*Math.min(1,dt*4);
  if(lid)lid.position.x+=((st.door?lid.userData.open:0)-lid.position.x)*Math.min(1,dt*4);
  const pulse=.22+.18*Math.sin(now/220);
