@@ -13,3 +13,7 @@
 Άνοιξε το `index.html` σε έναν browser. Χρειάζεται σύνδεση στο internet, γιατί φορτώνει τη βιβλιοθήκη Three.js από CDN.
 
 Για να το βλέπεις online, ενεργοποίησε το GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
+
+## Κινούμενη επίδειξη βήμα-βήμα
+
+Το `vima-vima.html` δείχνει με κινούμενα σχέδια όλη την εγκατάσταση σε 12 βήματα, από την πλακέτα που ήδη δουλεύει μέχρι τη βαθμονόμηση. Online: `https://lvarnavas.github.io/lilygo/vima-vima.html`

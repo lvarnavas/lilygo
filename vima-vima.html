@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Εγκατάσταση βήμα-βήμα</title>
+<meta name="claude:search" content="Κινούμενη επίδειξη 12 βημάτων για την εγκατάσταση μιας συσκευής παρακολούθησης σε επαγγελματικό ψυγείο ή καταψύκτη. Χέρια ανοίγουν τρύπες στο κουτί, βάζουν τα ηλεκτρονικά, φτιάχνουν τις βάσεις βάρους, στερεώνουν το κουτί και κάνουν βαθμονόμηση. Ο χρήστης παίζει, σταματά και πηγαίνει μπρος-πίσω, σαν οδηγίες συναρμολόγησης σε κινούμενα σχέδια.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3eee9);--mute:light-dark(#5b5b5b,#b9afa8);--line:light-dark(#e4e1dd,#302824);--acc:#ff4a1c;--panel:light-dark(#f6f4f1,#1c1613);--scene:#f1efeb;--skin:#dfa27a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Sofia Sans Condensed','Arial Narrow',sans-serif;font-weight:800;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1400px;margin:0 auto;padding:20px 20px 14px}
+h1{font-size:clamp(32px,5vw,52px)}
+header p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+main{max-width:1400px;margin:0 auto;padding:0 20px 32px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--scene);border-radius:18px;overflow:hidden;position:relative}
+#sv{display:block;width:100%;height:auto;aspect-ratio:800/480}
+.now{background:var(--panel);border-top:1px solid var(--line);padding:10px 16px;font-weight:600;min-height:46px}
+.now b{color:var(--acc);margin-right:6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bar button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:none;cursor:pointer;font-weight:600}
+.bar button.go{background:var(--ink);color:var(--bg)}
+.bar label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);min-height:44px}
+#scrub{flex:1 1 200px;accent-color:var(--acc);height:32px}
+aside{background:var(--panel);border-radius:18px;padding:16px}
+aside h2{font-size:30px;margin:2px 0 6px}
+#cap{margin:0 0 12px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+ol button{width:100%;text-align:left;min-height:40px;border:0;border-radius:10px;background:none;cursor:pointer;padding:6px 10px;display:flex;gap:10px;align-items:center}
+ol button span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--line)}
+ol button[aria-current=true]{background:var(--bg)}
+ol button[aria-current=true] span{background:var(--acc);color:#fff}
+ol button.done span{background:var(--ink);color:var(--bg)}
+.grp{font-size:13px;color:var(--mute);margin:10px 10px 2px}
+.small{font-size:13px;color:var(--mute)}
+svg text{font-family:'Instrument Sans',system-ui,sans-serif}
+.lbl{font-size:15px;fill:#5b5b5b}.pt{font-size:12px;fill:#333}.wt{font-size:11px;fill:#fff;font-weight:600}
+.big{font-family:'Sofia Sans Condensed',sans-serif;font-weight:800}
+</style>
+<header>
+ <h1>Η εγκατάσταση, βήμα-βήμα</h1>
+ <p>Από τη στιγμή που η πλακέτα δουλεύει με SIM και κεραίες, μέχρι το τέλος. Πάτα «Αναπαραγωγή» και παρακολούθησε, ή διάλεξε ένα βήμα από τη λίστα.</p>
+</header>
+<main>
+ <section>
+  <div class="stage">
+   <svg id="sv" viewBox="0 0 800 480" role="img" aria-labelledby="ttl"><title id="ttl">Κινούμενη επίδειξη του τρέχοντος βήματος</title><g id="scene"></g></svg>
+   <div class="now" aria-live="polite"><b id="nn">1/12</b><span id="now"></span></div>
+  </div>
+  <div class="bar">
+   <button id="prev" aria-label="Προηγούμενο βήμα">◀ Πίσω</button>
+   <button id="play" class="go">Παύση</button>
+   <button id="next" aria-label="Επόμενο βήμα">Επόμενο ▶</button>
+   <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Χρόνος μέσα στο βήμα">
+   <label><input type="checkbox" id="auto" checked> αυτόματη συνέχεια</label>
+   <label><input type="checkbox" id="slow"> αργά</label>
+  </div>
+  <p class="small">Σχηματική επίδειξη: οι αναλογίες δεν είναι πραγματικές. Τις λεπτομέρειες κάθε βήματος τις έχει ο γραπτός οδηγός «Εγκατάσταση βήμα-βήμα».</p>
+ </section>
+ <aside>
+  <p class="small" id="ph">Προετοιμασία στο γραφείο</p>
+  <h2 id="st">Τρύπες στο κουτί</h2>
+  <p id="cap"></p>
+  <ol id="list"></ol>
+ </aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const HAND='<rect x="-15" y="-128" width="30" height="74" rx="9" fill="#2c3e5c"/><rect x="-18" y="-62" width="36" height="11" rx="4" fill="#1f2c44"/><path d="M-18 -52h36v24c0 7-5 11-11 11h-14c-6 0-11-4-11-11z" fill="var(--skin)"/><g fill="var(--skin)"><rect x="-17" y="-25" width="7.5" height="22" rx="3.7"/><rect x="-8.5" y="-25" width="7.5" height="25" rx="3.7"/><rect x="0" y="-25" width="7.5" height="24" rx="3.7"/><rect x="8.5" y="-25" width="7.5" height="19" rx="3.7"/><ellipse cx="-22" cy="-37" rx="6" ry="13" transform="rotate(-28 -22 -37)"/></g>';
+const G=(id,x,y,inner,o={})=>`<g id="${id}" data-x="${x}" data-y="${y}"${o.r!=null?` data-r="${o.r}"`:''}${o.s!=null?` data-s="${o.s}"`:''}${o.sx!=null?` data-sx="${o.sx}"`:''}${o.o!=null?` data-o="${o.o}"`:''}${o.n!=null?` data-n="${o.n}" data-dec="${o.dec||0}" data-suf="${o.suf||''}"`:''}>${inner}</g>`;
+const hand=(id,x,y,r=0,tool='')=>G(id,x,y,tool+HAND,{r});
+const hex=r=>[0,60,120,180,240,300].map(a=>`${(r*Math.cos(a*Math.PI/180)).toFixed(1)},${(r*Math.sin(a*Math.PI/180)).toFixed(1)}`).join(' ');
+const T=(x,y,s,cls='lbl',a='middle')=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}">${s}</text>`;
+const DRILL='<line x1="0" y1="0" x2="0" y2="-34" stroke="#555" stroke-width="5"/><rect x="-9" y="-56" width="18" height="24" rx="3" fill="#444"/><rect x="-24" y="-118" width="48" height="64" rx="12" fill="#ff4a1c"/><rect x="-10" y="-70" width="20" height="56" rx="6" fill="#ff4a1c" transform="translate(34 -40) rotate(-20)"/>';
+const IRON='<g transform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="-26" stroke="#c9c9c9" stroke-width="4"/><rect x="-6" y="-62" width="12" height="38" rx="3" fill="#8a8f96"/><rect x="-9" y="-130" width="18" height="70" rx="8" fill="#2d6cdf"/></g>';
+const GLUE='<g transform="rotate(25)"><path d="M-3 0h6l4 -22h-14z" fill="#777"/><rect x="-26" y="-60" width="70" height="40" rx="10" fill="#2fa37a"/><rect x="6" y="-30" width="22" height="50" rx="8" fill="#2fa37a"/></g>';
+const BOX=(w,h,fill='#d9dadc')=>`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="#a9acb0" stroke-width="2"/>`;
+const FRIDGE_SIDE=(gl='')=>`<rect x="170" y="50" width="340" height="380" rx="10" fill="#f3f4f5" stroke="#c3c7cb" stroke-width="2"/><rect x="156" y="70" width="14" height="340" rx="4" fill="#2a2d31"/>${T(200,80,'μπροστά')}${T(480,80,'πίσω')}<line x1="60" y1="440" x2="760" y2="440" stroke="#bdb8b0" stroke-width="3"/><line x1="720" y1="40" x2="720" y2="440" stroke="#d6d1c9" stroke-width="3"/>${gl}`;
+const PHONE=(inner)=>`<rect x="-55" y="-95" width="110" height="190" rx="16" fill="#1d1d1f"/><rect x="-46" y="-80" width="92" height="160" rx="8" fill="#f7f7f2"/>${inner}`;
+const BOTTLE='<rect x="-24" y="-42" width="48" height="84" rx="12" fill="#8cc4ea" fill-opacity=".75" stroke="#5f97bd" stroke-width="2"/><rect x="-10" y="-54" width="20" height="14" rx="3" fill="#2d6cdf"/>';
+
+const S=[
+// 1
+{p:'Προετοιμασία στο γραφείο',t:'Τρύπες στο κουτί',x:'Τρεις τρύπες 12,5 mm και μία μικρή για το νερό, όλες στην κάτω πλευρά. Καμία τρύπα για κεραίες.',dur:8800,
+svg:`<rect x="230" y="150" width="340" height="30" rx="10" fill="#ececee" stroke="#b9bbbe" stroke-width="2"/><rect x="230" y="170" width="340" height="140" rx="14" fill="#d9dadc" stroke="#b9bbbe" stroke-width="2"/>${T(400,345,'κάτω πλευρά του κουτιού')}
+${[1,2,3].map(i=>G('h'+i,220+i*90,240,'<circle r="13" fill="#3a3d40"/>',{o:0})).join('')}${G('h4',545,292,'<circle r="3.5" fill="#3a3d40"/>',{o:0})}
+${[1,2,3].map(i=>G('g'+i,220+i*90,240,`<polygon points="${hex(18)}" fill="#222"/><circle r="10" fill="#3d3d3d"/><circle r="4" fill="#111"/>`,{s:0})).join('')}
+${G('lb',0,0,T(310,285,'θερμοκρασία')+T(400,285,'ζυγαριά')+T(490,285,'τροφοδοσία'),{o:0})}
+${hand('dr',700,110,-20,DRILL)}${hand('hs',680,650,-30)}`,
+tw:{dr:[[0,900,{x:310,y:240,r:0}],[900,1100,{r:3}],[1100,1300,{r:-3}],[1300,1400,{r:0}],[1600,2200,{x:400}],[2200,2400,{r:3}],[2400,2600,{r:-3}],[2600,2700,{r:0}],[2900,3500,{x:490}],[3500,3700,{r:3}],[3700,3900,{r:-3}],[3900,4000,{r:0}],[4300,4800,{x:545,y:292}],[4900,5100,{r:2}],[5100,5200,{r:0}],[5400,6000,{x:740,y:80,r:-20}]],
+h1:[[1100,1300,{o:1}]],h2:[[2400,2600,{o:1}]],h3:[[3700,3900,{o:1}]],h4:[[4900,5100,{o:1}]],
+hs:[[5800,6100,{x:318,y:232,r:0}],[6100,6500,{r:25}],[6500,6800,{x:408,r:0}],[6800,7100,{r:25}],[7100,7300,{x:498,r:0}],[7300,7700,{r:25}],[7800,8300,{x:680,y:650,r:-30}]],
+g1:[[6000,6500,{s:1,r:180}]],g2:[[6700,7100,{s:1,r:180}]],g3:[[7300,7700,{s:1,r:180}]],lb:[[7800,8200,{o:1}]]},
+cap:[[0,'Κλιμακωτό τρυπάνι: 3 τρύπες 12,5 mm στην κάτω πλευρά'],[4300,'Μια μικρή τρύπα 2–3 mm για αποστράγγιση'],[5800,'Βιδώνεις τους 3 στυπιοθλίπτες με το χέρι']]},
+// 2
+{p:'Προετοιμασία στο γραφείο',t:'Ηλεκτρονικά και κεραίες μέσα',x:'Μπαταρία, πλακέτα, HX711, κεραία LTE στο καπάκι και GPS στην πάνω πλευρά. Τίποτα δεν βγαίνει έξω.',dur:8600,
+svg:`<rect x="150" y="110" width="320" height="250" rx="16" fill="#d9dadc" stroke="#a9acb0" stroke-width="2"/><rect x="166" y="126" width="288" height="218" rx="8" fill="#ececed"/>${T(310,100,'πάνω πλευρά')}${[230,310,390].map(x=>`<circle cx="${x}" cy="360" r="8" fill="#222"/>`).join('')}${T(310,392,'στυπιοθλίπτες κάτω')}
+<rect x="520" y="110" width="220" height="250" rx="16" fill="#d9dadc" stroke="#a9acb0" stroke-width="2"/><rect x="536" y="126" width="188" height="218" rx="8" fill="#ececed"/>${T(630,392,'καπάκι, από μέσα')}
+${G('bt',280,-60,'<rect x="-65" y="-11" width="130" height="22" rx="11" fill="#2f62b0"/>')}
+${G('bd',310,-90,'<rect x="-110" y="-33" width="220" height="66" rx="4" fill="#1d6b3a"/><rect x="-92" y="-22" width="62" height="38" rx="2" fill="#b7bec6"/><rect x="8" y="-24" width="72" height="42" rx="2" fill="#9aa3ab"/><rect x="-8" y="30" width="16" height="8" fill="#777"/>')}
+${G('hx',225,-60,'<rect x="-32" y="-17" width="64" height="34" rx="3" fill="#6b3fa0"/>'+'<text y="5" text-anchor="middle" font-size="12" fill="#fff">HX711</text>')}
+${G('lt',630,-60,'<rect x="-80" y="-11" width="160" height="22" rx="3" fill="#1d1d1f"/><circle cx="-70" cy="0" r="4" fill="#d7a531"/>')}
+${G('gp',405,-60,'<rect x="-18" y="-18" width="36" height="36" rx="3" fill="#c9b37e"/><circle r="5" fill="#d7a531"/>')}
+${G('cb',0,0,'<path d="M350 250C420 230 500 226 560 236M330 245C350 200 380 170 400 160" fill="none" stroke="#b87333" stroke-width="2.5"/>',{o:0})}
+${G('gl',0,0,'<circle cx="351" cy="250" r="6" fill="#fbf6dc" stroke="#cfc6a0"/><circle cx="331" cy="245" r="6" fill="#fbf6dc" stroke="#cfc6a0"/>',{o:0})}
+${hand('hd',280,-60)}`,
+tw:{bt:[[0,1000,{y:185}]],hd:[[0,1000,{y:185}],[1100,1500,{x:310,y:-90}],[1500,2600,{y:270}],[2700,3000,{x:225,y:-60}],[3000,3900,{y:325}],[4000,4300,{x:630,y:-60}],[4300,5300,{y:236}],[5300,5500,{s:.94}],[5500,5600,{s:1}],[5700,6000,{x:405,y:-60}],[6000,6900,{y:146}],[7000,7600,{x:720,y:650}]],
+bd:[[1500,2600,{y:270}]],hx:[[3000,3900,{y:325}]],lt:[[4300,5300,{y:236}]],gp:[[6000,6900,{y:146}]],cb:[[7000,7400,{o:1}]],gl:[[7500,7900,{o:1}]]},
+cap:[[0,'Μπαταρία 18650 στη θήκη της'],[1500,'Πλακέτα στον πάτο, με λωρίδα Dual Lock'],[2700,'HX711 δίπλα, κοντά στον στυπιοθλίπτη της ζυγαριάς'],[4000,'Κεραία LTE στην εσωτερική πλευρά του καπακιού'],[5700,'Κεραία GPS στην πάνω πλευρά, επίπεδη πλευρά προς τα πάνω'],[7000,'Κουμπώνεις τα u.FL και βάζεις μια σταγόνα θερμόκολλα']]},
+// 3
+{p:'Προετοιμασία στο γραφείο',t:'Οι βάσεις βάρους',x:'Ο αισθητήρας κουμπώνει στη θήκη, τα λεπτά καλώδια κολλάνε σε γερό καλώδιο και η θήκη παίρνει κάθε τράβηγμα.',dur:10200,
+svg:`<circle cx="260" cy="250" r="120" fill="#efeee8" stroke="#cfcdc4" stroke-width="3"/><circle cx="260" cy="250" r="82" fill="none" stroke="#dcdad1" stroke-width="10"/><rect x="368" y="236" width="24" height="28" rx="4" fill="#dcdad2"/>${T(260,400,'τυπωμένη θήκη (PETG)')}
+<rect x="440" y="238" width="370" height="24" rx="12" fill="#e9e9e9" stroke="#b5b5b5" stroke-width="2"/>${T(640,226,'γερό καλώδιο συναγερμού 4×0,22')}
+${G('ce',260,-90,'<rect x="-50" y="-50" width="100" height="100" rx="6" fill="#b7bec6" stroke="#8f979f" stroke-width="2"/><rect x="-32" y="-32" width="64" height="64" rx="4" fill="#a2aab2"/><circle r="11" fill="#d5dade" stroke="#8f979f"/><path d="M50 -8C90 -12 120 -12 150 -12" stroke="#d33" stroke-width="3" fill="none"/><path d="M50 0H150" stroke="#222" stroke-width="3"/><path d="M50 8C90 12 120 12 150 12" stroke="#f4f4f4" stroke-width="3" fill="none" />')}
+${G('gd',330,252,'<circle r="11" fill="#fbf6dc" stroke="#cfc6a0" stroke-width="2"/>',{s:0})}
+${G('jn',0,0,'<circle cx="425" cy="238" r="5" fill="#cfcfcf"/><circle cx="425" cy="250" r="5" fill="#cfcfcf"/><circle cx="425" cy="262" r="5" fill="#cfcfcf"/>',{o:0})}
+${G('hs',560,250,'<rect x="-28" y="-22" width="56" height="44" rx="9" fill="#222" fill-opacity=".85"/>')}
+${G('zt',383,250,'<rect x="-5" y="-30" width="10" height="60" rx="3" fill="#f4f4f4" stroke="#999"/>',{o:0})}
+${G('mm',660,380,'<rect x="-62" y="-50" width="124" height="100" rx="12" fill="#f2c94c" stroke="#c9a12c"/><rect x="-46" y="-36" width="92" height="36" rx="4" fill="#d8e6cb"/>',{o:0})}
+${G('mv',660,372,'<text class="big" font-size="24" text-anchor="middle" fill="#1d1d1f">0</text>',{n:0,dec:1,suf:' kΩ',o:0})}
+${hand('hd',260,-90)}${hand('gg',700,40,30,GLUE)}${hand('ir',720,460,-40,IRON)}`,
+tw:{ce:[[0,1200,{y:250}]],hd:[[0,1200,{y:250}],[1300,1700,{x:520,y:-80}],[6500,6900,{x:388,y:226}],[7000,7200,{s:.92}],[7200,7400,{s:1}],[7500,7900,{x:560,y:-80}]],
+gg:[[1800,2500,{x:330,y:250,r:20}],[3000,3500,{x:720,y:-60}]],gd:[[2500,2900,{s:1}]],
+ir:[[3600,4200,{x:425,y:238,r:-30}],[4200,4500,{y:262}],[4500,4800,{y:250}],[5000,5500,{x:760,y:520}]],jn:[[4300,4900,{o:1}]],
+hs:[[5500,6200,{x:425}],[6200,6600,{s:.82}]],zt:[[6800,7100,{o:1}]],
+mm:[[8000,8300,{o:1}]],mv:[[8000,8300,{o:1}],[8300,8800,{n:1}],[9200,9700,{n:2}]]},
+cap:[[0,'Ο αισθητήρας κουμπώνει: το πλαίσιο πατάει στο χείλος, το κέντρο μένει ελεύθερο'],[1800,'Θερμόκολλα εκεί που βγαίνουν τα λεπτά καλώδια'],[3600,'Κόλληση στο γερό καλώδιο, 3–5 cm πιο πέρα'],[5500,'Θερμοσυστελλόμενο πάνω από τις ενώσεις'],[6500,'Tie-wrap στη σχισμή: το τράβηγμα το παίρνει η θήκη'],[8000,'Πολύμετρο: μεσαίο–ακραίο ~1 kΩ'],[9200,'Ακραίο–ακραίο ~2 kΩ']]},
+// 4
+{p:'Προετοιμασία στο γραφείο',t:'Το σημείο ένωσης',x:'Οκτώ κλέμες WAGO ενώνουν τους 4 αισθητήρες σε μία γέφυρα, χωρίς κολλητήρι.',dur:7000,
+svg:`<rect x="250" y="130" width="300" height="230" rx="16" fill="#d9dadc" stroke="#a9acb0" stroke-width="2"/><rect x="266" y="146" width="268" height="198" rx="8" fill="#ececed"/>
+${[175,215,275,315].map((y,i)=>`<rect x="0" y="${y-9}" width="270" height="18" rx="9" fill="#e9e9e9" stroke="#b5b5b5" stroke-width="2"/>${T(40,y-14,'βάση '+(i+1),'lbl','start')}`).join('')}
+<rect x="530" y="241" width="290" height="18" rx="9" fill="#e9e9e9" stroke="#b5b5b5" stroke-width="2"/>${T(680,230,'προς το κουτί (E+ E− A+ A−)')}
+${G('w1',0,0,'<path d="M270 175C300 175 310 205 320 205M270 215C330 215 360 205 380 205M270 275C380 275 420 205 440 205M270 315C440 315 480 205 500 205" fill="none" stroke="#888" stroke-width="2"/>',{o:0})}
+${G('w2',0,0,'<path d="M270 178C300 190 310 290 320 290M270 218C330 230 360 290 380 290M270 278C380 280 420 290 440 290M270 318C440 318 480 290 500 290M320 300V330H530M380 300V326M440 300V322M500 300V318" fill="none" stroke="#c0392b" stroke-width="2"/>',{o:0})}
+${[320,380,440,500].map(x=>`<rect x="${x-22}" y="191" width="44" height="28" rx="4" fill="#f4f4f4" stroke="#999"/><rect x="${x-22}" y="276" width="44" height="28" rx="4" fill="#f4f4f4" stroke="#999"/>`).join('')}
+${[320,380,440,500].map((x,i)=>G('a'+i,x-2,191,'<rect x="-16" y="-10" width="16" height="10" rx="2" fill="#f28c28"/>',{r:-40})+G('b'+i,x-2,276,'<rect x="-16" y="-10" width="16" height="10" rx="2" fill="#f28c28"/>',{r:-40})).join('')}
+${T(410,172,'ακραία σε κύκλο')}${T(410,330,'μεσαία προς το κουτί')}
+${hand('hd',700,650)}`,
+tw:(()=>{const o={hd:[]};[0,1,2,3].forEach(i=>{const t=600+i*650,x=310+i*60;o.hd.push([t,t+350,{x,y:180,r:0}],[t+350,t+550,{y:186}]);o['a'+i]=[[t+350,t+550,{r:0}]]});[0,1,2,3].forEach(i=>{const t=3400+i*650,x=310+i*60;o.hd.push([t,t+350,{x,y:265}],[t+350,t+550,{y:271}]);o['b'+i]=[[t+350,t+550,{r:0}]]});o.hd.push([6200,6800,{x:700,y:650}]);o.w1=[[400,800,{o:1}]];o.w2=[[3200,3600,{o:1}]];return o})(),
+cap:[[0,'Τα 4 καλώδια μπαίνουν από στυπιοθλίπτες'],[600,'Πάνω σειρά: τα ακραία σε κύκλο (λευκό με λευκό, μαύρο με μαύρο)'],[3400,'Κάτω σειρά: τα μεσαία πάνε στα E+, E−, A+, A−'],[6200,'Ένα καλώδιο ανεβαίνει στο κουτί']]},
+// 5
+{p:'Προετοιμασία στο γραφείο',t:'Ο αισθητήρας θερμοκρασίας',x:'Ο αισθητήρας μπαίνει σε μικρό μπουκαλάκι με υγρό, ώστε να μετράει τα προϊόντα και όχι τον αέρα.',dur:5400,
+svg:`<rect x="360" y="230" width="80" height="140" rx="14" fill="#b4d7f0" fill-opacity=".5" stroke="#8fb3cc" stroke-width="2"/><rect x="364" y="280" width="72" height="86" rx="10" fill="#5aa0dc" fill-opacity=".45"/>${T(400,400,'μπουκαλάκι με νερό ή αντιψυκτικό')}
+${G('pr',400,40,'<rect x="-6" y="-70" width="12" height="70" rx="5" fill="#b7bec6" stroke="#8f979f"/><line x1="0" y1="-70" x2="0" y2="-420" stroke="#222" stroke-width="5"/>')}
+${G('cp',400,160,'<rect x="-32" y="-10" width="64" height="20" rx="4" fill="#dcdcdc" stroke="#aaa"/>',{o:0})}
+${G('gr',400,228,'<ellipse rx="38" ry="7" fill="#fbf6dc" stroke="#cfc6a0"/>',{o:0})}
+${G('fc',0,0,'<rect x="384" y="70" width="32" height="80" rx="3" fill="#d6d6d6" stroke="#999"/><line x1="394" y1="72" x2="394" y2="148" stroke="#c33"/><line x1="400" y1="72" x2="400" y2="148" stroke="#222"/><line x1="406" y1="72" x2="406" y2="148" stroke="#e8c33a"/>'+T(430,115,'πλακέ κομμάτι για το λάστιχο','lbl','start'),{o:0})}
+${hand('hd',400,-40)}`,
+tw:{pr:[[0,1500,{y:310}]],hd:[[0,1500,{y:230}],[1500,1700,{x:470,y:-60}]],cp:[[1700,2300,{y:228,o:1}]],gr:[[2500,3000,{o:1}]],fc:[[3400,4000,{o:1}]]},
+cap:[[0,'Ο αισθητήρας μπαίνει στο υγρό'],[1700,'Κλείνεις και σφραγίζεις με θερμόκολλα'],[3400,'Στο σημείο του λάστιχου: ένα κομμάτι πλακέ καλώδιο']]},
+// 6
+{p:'Προετοιμασία στο γραφείο',t:'Δοκιμή στον πάγκο',x:'Πριν πας στο κατάστημα: ζυγαριά, θερμοκρασία και μπαταρία πρέπει να δουλεύουν.',dur:8400,
+svg:`<rect x="170" y="250" width="380" height="24" rx="4" fill="#c89f69"/><rect x="190" y="274" width="16" height="104" fill="#a9834f"/><rect x="514" y="274" width="16" height="104" fill="#a9834f"/><rect x="176" y="378" width="44" height="14" rx="4" fill="#efeee8" stroke="#aaa"/><rect x="500" y="378" width="44" height="14" rx="4" fill="#efeee8" stroke="#aaa"/><line x1="60" y1="392" x2="760" y2="392" stroke="#bdb8b0" stroke-width="3"/>${T(360,425,'4 βάσεις κάτω από ένα τραπέζι')}
+<rect x="590" y="120" width="190" height="170" rx="12" fill="#1d1d1f"/><rect x="600" y="130" width="170" height="150" rx="6" fill="#f7f7f2"/>${T(685,155,'Ζυγαριά','pt')}${T(685,220,'Θερμοκρασία','pt')}
+${G('wv',685,195,'<text class="big" font-size="30" text-anchor="middle" fill="#1d1d1f">0</text>',{n:0,dec:1,suf:' kg'})}
+${G('tv',685,260,'<text class="big" font-size="30" text-anchor="middle" fill="#1d1d1f">0</text>',{n:22,dec:1,suf:' °C'})}
+${G('b1',290,-80,BOTTLE)}${G('b2',370,-80,BOTTLE)}
+${G('cu',460,224,'<path d="M-28 -26h56l-6 52h-44z" fill="#cfe6f7" stroke="#8fb3cc" stroke-width="2"/><rect x="-18" y="-16" width="14" height="12" fill="#fff" stroke="#bcd"/><rect x="2" y="-8" width="14" height="12" fill="#fff" stroke="#bcd"/>',{o:0})}
+${G('pp',466,-60,'<rect x="-4" y="-50" width="8" height="50" rx="3" fill="#b7bec6"/><line x1="0" y1="-50" x2="0" y2="-400" stroke="#222" stroke-width="4"/>')}
+${G('bat',685,320,'<rect x="-95" y="-18" width="190" height="36" rx="18" fill="#3bb273"/><text y="6" text-anchor="middle" font-size="15" fill="#fff">με μπαταρία: ΟΚ</text>',{o:0})}
+${hand('hd',290,-80)}`,
+tw:{b1:[[600,1500,{y:208}]],b2:[[2300,3200,{y:208}]],hd:[[0,600,{x:290,y:-80}],[600,1500,{y:166}],[1600,2000,{x:370,y:-80}],[2300,3200,{y:166}],[3300,3800,{x:466,y:-80}],[4600,5400,{y:150}],[5500,6000,{x:700,y:650}]],
+wv:[[1500,2100,{n:5}],[3200,3800,{n:10}]],cu:[[4200,4600,{o:1}]],pp:[[4600,5400,{y:240}]],tv:[[5400,6800,{n:.1}]],bat:[[7200,7600,{o:1}]]},
+cap:[[0,'Οι 4 βάσεις κάτω από ένα τραπέζι'],[600,'Βάζεις 5 kg: η ένδειξη δείχνει 5'],[2300,'Άλλα 5 kg: 10 kg συνολικά'],[4200,'Αισθητήρας σε νερό με πάγο: περίπου 0°C'],[7000,'Βγάζεις το ρεύμα: συνεχίζει με την μπαταρία']]},
+// 7
+{p:'Στο κατάστημα',t:'Σημείο και σήμα',x:'Πλάι, πίσω και χαμηλά. Μετράς σήμα με το κουτί κλειστό και ελέγχεις με μαγνήτη το υλικό.',dur:5800,
+svg:`${FRIDGE_SIDE()}<rect x="200" y="430" width="24" height="10" fill="#555"/><rect x="456" y="430" width="24" height="10" fill="#555"/>
+${G('pho',620,190,PHONE(T(0,-50,'AT+CSQ','pt')+[0,1,2,3].map(i=>`<rect id="sb${i}" x="${-30+i*16}" y="${-2-i*10}" width="11" height="${12+i*10}" rx="2" fill="#3bb273"/>`).join('')+T(0,75,'καλό σήμα ≥ 15','pt')))}
+${G('cq',620,232,'<text class="big" font-size="34" text-anchor="middle" fill="#1d1d1f">0</text>',{n:0})}
+${G('bx',600,650,BOX(90,60)+'<circle cx="-25" cy="30" r="5" fill="#222"/><circle cx="0" cy="30" r="5" fill="#222"/><circle cx="25" cy="30" r="5" fill="#222"/>')}
+${G('ck',300,250,'<circle r="26" fill="none" stroke="#ff4a1c" stroke-width="4"/>'+T(0,-36,'κολλάει: λαμαρίνα'),{o:0})}
+${hand('hd',600,530)}${hand('hm',300,650,0,'<rect x="-14" y="-12" width="28" height="12" rx="3" fill="#c0392b"/>')}`,
+tw:{bx:[[0,1400,{x:440,y:345}]],hd:[[0,1400,{x:440,y:315}],[5000,5600,{x:600,y:650}]],cq:[[1600,3000,{n:18}]],hm:[[3400,4300,{x:300,y:262}],[4800,5400,{y:650}]],ck:[[4300,4700,{o:1}]]},
+cap:[[0,'Κρατάς το κλειστό κουτί στο πλάι, πίσω και χαμηλά'],[1600,'AT+CSQ: από 15 και πάνω είναι καλό'],[3400,'Αν κολλάει ο μαγνήτης: μαγνήτες, αλλιώς Dual Lock']]},
+// 8
+{p:'Στο κατάστημα',t:'Βάσεις κάτω από τα πόδια',x:'Λοστός πάνω σε ξύλο, σηκώνεις λίγα εκατοστά, σπρώχνεις τη βάση και κατεβάζεις αργά.',dur:6400,
+svg:`<line x1="60" y1="440" x2="760" y2="440" stroke="#bdb8b0" stroke-width="3"/><line x1="720" y1="40" x2="720" y2="440" stroke="#d6d1c9" stroke-width="3"/>
+${G('fr',212,440,'<rect x="-42" y="-390" width="340" height="380" rx="10" fill="#f3f4f5" stroke="#c3c7cb" stroke-width="2"/><rect x="-56" y="-370" width="14" height="340" rx="4" fill="#2a2d31"/><rect x="-12" y="-10" width="24" height="10" fill="#555"/><rect x="244" y="-10" width="24" height="10" fill="#555"/>')}
+<rect x="512" y="426" width="30" height="14" rx="3" fill="#a9834f"/>
+${G('lv',527,426,'<rect x="-66" y="-5" width="210" height="10" rx="3" fill="#6b6f75"/>',{r:-3})}
+${G('c1',700,434,'<rect x="-24" y="-6" width="48" height="12" rx="3" fill="#efeee8" stroke="#999"/>')}
+${G('c2',212,434,'<rect x="-24" y="-6" width="48" height="12" rx="3" fill="#efeee8" stroke="#999"/>',{o:0})}
+${hand('hd',668,650)}${hand('h2',760,650,90)}`,
+tw:{hd:[[0,700,{x:668,y:420}],[800,1800,{y:440}],[3300,4200,{y:420}],[4400,5000,{y:650}]],lv:[[800,1800,{r:7}],[3300,4200,{r:-3}]],fr:[[800,1800,{r:-2.6}],[3300,4200,{r:-1.4}],[4800,5400,{r:0,y:428}]],
+h2:[[1800,2200,{x:760,y:434}],[2200,3000,{x:497}],[3100,3500,{x:780}]],c1:[[2200,3000,{x:468}]],c2:[[4800,5300,{o:1}]]},
+cap:[[0,'Λοστός πάνω σε ξύλο, κάτω από τη γωνία'],[800,'Σηκώνεις 3–4 cm'],[1800,'Σπρώχνεις τη βάση κάτω από το πόδι'],[3300,'Κατεβάζεις αργά: το πόδι κάθεται στο κέντρο'],[4800,'Το ίδιο στις άλλες 3 γωνίες, μετά αλφάδιασμα']]},
+// 9
+{p:'Στο κατάστημα',t:'Το σημείο ένωσης',x:'Το κουτάκι ένωσης πάει πίσω και κάτω από τη συσκευή, τα καλώδια κρυμμένα με κλιπ.',dur:4400,
+svg:`<rect x="170" y="38" width="340" height="380" rx="10" fill="#f3f4f5" stroke="#c3c7cb" stroke-width="2"/><rect x="156" y="58" width="14" height="340" rx="4" fill="#2a2d31"/><rect x="200" y="418" width="24" height="10" fill="#555"/><rect x="456" y="418" width="24" height="10" fill="#555"/><rect x="188" y="428" width="48" height="12" rx="3" fill="#efeee8" stroke="#999"/><rect x="444" y="428" width="48" height="12" rx="3" fill="#efeee8" stroke="#999"/><line x1="60" y1="440" x2="760" y2="440" stroke="#bdb8b0" stroke-width="3"/><line x1="720" y1="30" x2="720" y2="440" stroke="#d6d1c9" stroke-width="3"/>
+<rect x="395" y="300" width="90" height="60" rx="10" fill="none" stroke="#a9acb0" stroke-width="2" stroke-dasharray="6 5"/>${T(440,290,'εδώ θα μπει το κουτί')}
+${G('jb',405,431,'<rect x="-24" y="-9" width="48" height="18" rx="4" fill="#d9dadc" stroke="#999"/>',{o:0})}
+${G('cl',0,0,'<path d="M236 436H381M444 436H429" stroke="#9a9a9a" stroke-width="5"/>',{o:0})}
+${G('cp',0,0,'<circle cx="280" cy="436" r="5" fill="#ff4a1c"/><circle cx="340" cy="436" r="5" fill="#ff4a1c"/>',{o:0})}
+${G('tk',0,0,'<path d="M410 422C420 400 440 380 440 362" fill="none" stroke="#9a9a9a" stroke-width="5"/>',{o:0})}
+${hand('hd',405,650)}`,
+tw:{jb:[[300,800,{o:1}]],hd:[[0,600,{x:405,y:422}],[900,1400,{x:280,y:428}],[1500,1900,{x:340}],[2000,2600,{x:600,y:650}]],cl:[[900,1500,{o:1}]],cp:[[1500,2100,{o:1}]],tk:[[2600,3200,{o:1}]]},
+cap:[[0,'Το κουτάκι ένωσης πίσω και κάτω'],[900,'Τα καλώδια περνούν κάτω από τη συσκευή'],[1500,'Αυτοκόλλητα κλιπ, μακριά από τη γρίλια'],[2600,'Ένα καλώδιο ανεβαίνει προς το κουτί']]},
+// 10
+{p:'Στο κατάστημα',t:'Κουτί στο πλάι',x:'Καθάρισμα, Dual Lock ή μαγνήτες, και πίεση 30 δευτερόλεπτα. Οι στυπιοθλίπτες κοιτάνε κάτω.',dur:5600,
+svg:`<rect x="60" y="40" width="680" height="380" rx="10" fill="#f3f4f5" stroke="#c3c7cb" stroke-width="2"/>${T(400,450,'πλάι της συσκευής, πίσω και χαμηλά')}
+${G('d1',0,0,'<rect x="356" y="180" width="28" height="100" rx="3" fill="#1d1d1f"/><rect x="456" y="180" width="28" height="100" rx="3" fill="#1d1d1f"/>',{o:0})}
+${G('bx',900,230,BOX(280,190)+'<circle cx="-70" cy="95" r="10" fill="#222"/><circle cx="0" cy="95" r="10" fill="#222"/><circle cx="70" cy="95" r="10" fill="#222"/>',{s:.8})}
+${hand('cl',340,650,0,'<ellipse cx="0" cy="-30" rx="42" ry="28" fill="#7bb0d8"/>')}${hand('hd',900,200)}`,
+tw:{cl:[[0,500,{x:340,y:250}],[500,900,{x:500}],[900,1300,{x:340}],[1300,1700,{x:500}],[1800,2200,{x:420,y:650}]],d1:[[2200,2700,{o:1}]],bx:[[3000,4000,{x:420,s:1}],[4200,4400,{s:.96}],[4400,4600,{s:1}]],hd:[[3000,4000,{x:420,y:240}],[4200,4400,{s:.92}],[4400,4600,{s:1}],[4900,5400,{x:900}]]},
+cap:[[0,'Καθάρισμα με ισοπροπυλική αλκοόλη'],[2200,'Δύο λωρίδες Dual Lock (ή μαγνήτες σε λαμαρίνα)'],[3000,'Πιέζεις δυνατά 30 δευτερόλεπτα, στυπιοθλίπτες προς τα κάτω']]},
+// 11
+{p:'Στο κατάστημα',t:'Αισθητήρας στο ράφι',x:'Το μπουκαλάκι στο μεσαίο ράφι, το καλώδιο βγαίνει χαμηλά από το λάστιχο στη μεριά των μεντεσέδων.',dur:7800,
+svg:`<rect x="220" y="40" width="360" height="400" rx="10" fill="#f3f4f5" stroke="#c3c7cb" stroke-width="2"/><rect x="240" y="70" width="320" height="300" fill="#e3e9ee"/>${[150,230,310].map(y=>`<line x1="240" y1="${y}" x2="560" y2="${y}" stroke="#a9b1b8" stroke-width="4"/>`).join('')}<rect x="250" y="385" width="300" height="40" rx="4" fill="#2a2d31"/><line x1="60" y1="440" x2="760" y2="440" stroke="#bdb8b0" stroke-width="3"/>${T(660,120,'μεντεσέδες','lbl','start')}
+${G('ca',0,0,'<path d="M520 210C540 222 552 240 552 300V362Q552 368 572 368H640Q690 370 720 380" fill="none" stroke="#222" stroke-width="4"/>',{o:0})}
+${G('gk',580,368,'<circle r="16" fill="none" stroke="#ff4a1c" stroke-width="4"/>'+T(0,38,'λάστιχο, χαμηλά'),{o:0})}
+${G('oc',0,0,'<circle cx="640" cy="369" r="5" fill="#ff4a1c"/><circle cx="690" cy="374" r="5" fill="#ff4a1c"/>',{o:0})}
+${G('vb',520,-70,'<rect x="-14" y="-20" width="28" height="40" rx="7" fill="#8cc4ea" stroke="#5f97bd" stroke-width="2"/>')}
+${G('dr',580,60,'<rect x="-360" y="0" width="360" height="330" fill="#cfe8f5" fill-opacity=".35" stroke="#2a2d31" stroke-width="10"/><rect x="-342" y="120" width="10" height="90" rx="4" fill="#9aa3ab"/>')}
+${hand('hd',520,-70)}`,
+tw:{dr:[[0,1000,{sx:.1}],[5800,6800,{sx:1}]],vb:[[1200,2200,{y:208}]],hd:[[1200,2200,{y:188}],[2300,2800,{x:700,y:-80}]],ca:[[2400,3400,{o:1}]],gk:[[3400,3800,{o:1}]],oc:[[6900,7400,{o:1}]]},
+cap:[[0,'Ανοίγεις την πόρτα'],[1200,'Το μπουκαλάκι στο μεσαίο ράφι, με tie-wrap'],[2400,'Το καλώδιο κατεβαίνει στο πλάι και βγαίνει χαμηλά από το λάστιχο'],[5800,'Κλείνεις: η πόρτα πρέπει να κλείνει καλά'],[6900,'Έξω τρέχει στο κάτω μέρος του πλαϊνού, με κλιπ']]},
+// 12
+{p:'Στο κατάστημα',t:'Τροφοδοσία και βαθμονόμηση',x:'Φορτιστής στην πρίζα, μηδενισμός, 10 kg γνωστό βάρος και καταχώρηση θέσης από το κινητό.',dur:8400,
+svg:`<line x1="60" y1="440" x2="760" y2="440" stroke="#bdb8b0" stroke-width="3"/><rect x="660" y="250" width="60" height="84" rx="6" fill="#fafafa" stroke="#c3c7cb" stroke-width="2"/><circle cx="680" cy="292" r="4" fill="#999"/><circle cx="700" cy="292" r="4" fill="#999"/>
+<rect x="330" y="60" width="260" height="340" rx="10" fill="#f3f4f5" stroke="#c3c7cb" stroke-width="2"/><rect x="520" y="300" width="90" height="60" rx="10" fill="#d9dadc" stroke="#a9acb0" stroke-width="2"/>
+${G('led',590,312,'<circle r="6" fill="#3bb273"/>',{o:0})}
+${G('pc',0,0,'<path d="M565 362C565 400 620 410 690 330" fill="none" stroke="#222" stroke-width="4"/>',{o:0})}
+${G('chg',760,650,'<rect x="-20" y="-28" width="40" height="56" rx="6" fill="#fff" stroke="#999"/>')}
+${G('pho',170,230,PHONE(T(0,-55,'Ζυγαριά','pt')+'<rect id="tb" x="-36" y="20" width="72" height="30" rx="15" fill="#ff4a1c"/>'+T(0,40,'μηδενισμός','wt')))}
+${G('wv',170,-5+230-0,'<text class="big" font-size="30" text-anchor="middle" fill="#1d1d1f" y="0">0</text>',{n:37.2,dec:1,suf:' kg'})}
+${G('b1',420,-80,BOTTLE)}${G('b2',490,-80,BOTTLE)}
+${G('ok',170,230,'<rect x="-46" y="-80" width="92" height="160" rx="8" fill="#f7f7f2"/><path d="M0 -40c-14 0-24 10-24 24 0 18 24 42 24 42s24-24 24-42c0-14-10-24-24-24z" fill="#ff4a1c"/><circle cx="0" cy="-16" r="8" fill="#fff"/>'+T(0,50,'Καταχωρήθηκε','pt'),{o:0})}
+${hand('hd',760,650)}`,
+tw:{chg:[[0,1200,{x:690,y:292}]],hd:[[0,1200,{x:690,y:266}],[1300,1700,{x:700,y:650}],[2800,3200,{x:170,y:262}],[3200,3400,{s:.92}],[3400,3600,{s:1}],[3700,4100,{x:420,y:-80}],[4300,5200,{y:230}],[5300,5700,{x:490,y:-80}],[5700,6400,{y:230}],[6500,7000,{x:720,y:650}]],
+pc:[[1200,1600,{o:1}]],led:[[1600,1800,{o:1}],[1900,2100,{o:.2}],[2200,2400,{o:1}],[2500,2700,{o:.2}],[2800,3000,{o:1}]],
+wv:[[3400,3700,{n:0}],[5200,5500,{n:5}],[6400,6800,{n:10}]],b1:[[4300,5200,{y:272}]],b2:[[5700,6400,{y:272}]],ok:[[7200,7700,{o:1}]]},
+cap:[[0,'Φορτιστής στην ίδια πρίζα με τη συσκευή'],[1600,'Η συσκευή ξεκινά και συνδέεται'],[2800,'Μηδενισμός της ζυγαριάς'],[4300,'Δύο μπουκάλια των 5 λίτρων: η ένδειξη δείχνει 10 kg'],[7200,'Καταχώρηση θέσης από το κινητό: έτοιμο']]}
+];
+
+// engine
+const scene=$('#scene'),list=$('#list');
+let cur=0,t=0,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,hold=0,els={};
+let html='',ph='';S.forEach((s,i)=>{if(s.p!==ph){html+=`<li class="grp">${s.p}</li>`;ph=s.p}html+=`<li><button data-i="${i}"><span>${i+1}</span>${s.t}</button></li>`});list.innerHTML=html;
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+function load(i){cur=(i+S.length)%S.length;t=play?0:S[cur].dur;hold=0;const s=S[cur];scene.innerHTML=s.svg;els={};
+ scene.querySelectorAll('g[id]').forEach(g=>{const d=g.dataset;els[g.id]={el:g,b:{x:+d.x||0,y:+d.y||0,r:+(d.r||0),s:d.s!=null?+d.s:1,sx:d.sx!=null?+d.sx:1,o:d.o!=null?+d.o:1,n:d.n!=null?+d.n:null},dec:+(d.dec||0),suf:d.suf||''}});
+ $('#st').textContent=s.t;$('#cap').textContent=s.x;$('#ph').textContent=s.p;$('#nn').textContent=`${cur+1}/${S.length}`;
+ list.querySelectorAll('button').forEach(b=>{const j=+b.dataset.i;b.setAttribute('aria-current',j===cur);b.classList.toggle('done',j<cur)});
+ render()}
+function render(){const s=S[cur];
+ for(const id in els){const e=els[id],c={...e.b};for(const w of (s.tw[id]||[])){const[t0,t1,to]=w;if(t<t0)break;const f={...c},k=t>=t1?1:ease((t-t0)/(t1-t0));for(const p in to)c[p]=f[p]+(to[p]-f[p])*k}
+  e.el.setAttribute('transform',`translate(${c.x} ${c.y}) rotate(${c.r}) scale(${c.s*c.sx} ${c.s})`);e.el.style.opacity=c.o;
+  if(c.n!=null){const tx=e.el.querySelector('text');if(tx)tx.textContent=c.n.toFixed(e.dec).replace('.',',')+e.suf}}
+ let cap='';for(const[c0,txt]of s.cap)if(t>=c0)cap=txt;$('#now').textContent=cap;
+ $('#scrub').value=Math.round(t/s.dur*1000)}
+function btn(){$('#play').textContent=play?'Παύση':(t>=S[cur].dur?'Ξανά':'Αναπαραγωγή')}
+function frame(now){const dt=Math.min(64,now-(last||now));last=now;const s=S[cur];
+ if(play){if(t<s.dur){t=Math.min(s.dur,t+dt*($('#slow').checked?.5:1));render()}else{hold+=dt;if(hold>1400){if($('#auto').checked&&cur<S.length-1)load(cur+1);else{play=false;btn()}}}}
+ requestAnimationFrame(frame)}
+$('#play').onclick=()=>{if(!play&&t>=S[cur].dur){t=0;hold=0}play=!play;btn()};
+$('#next').onclick=()=>{load(cur+1);btn()};$('#prev').onclick=()=>{load(cur-1);btn()};
+list.onclick=e=>{const b=e.target.closest('button');if(b){load(+b.dataset.i);btn()}};
+$('#scrub').oninput=e=>{play=false;t=+e.target.value/1000*S[cur].dur;render();btn()};
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click();if(e.key===' '){e.preventDefault();$('#play').click()}});
+load(0);btn();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
