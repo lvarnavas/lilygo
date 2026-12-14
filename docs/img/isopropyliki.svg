@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="1" y="1" width="118" height="118" rx="14" fill="#f4f2ed" stroke="#ddd8cf"/><g stroke="#2b2b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<rect x="52" y="10" width="16" height="12" rx="2" fill="#2c6fbf"/>
+<path d="M50 22 h20 l4 10 h-28 z" fill="#e8eef3"/>
+<rect x="36" y="32" width="48" height="68" rx="8" fill="#e8eef3"/>
+<rect x="36" y="50" width="48" height="34" fill="#2c6fbf"/>
+<text x="60" y="66" text-anchor="middle" font-family="Helvetica,Arial,DejaVu Sans,sans-serif" font-size="11" font-weight="700" stroke="none" fill="#fff">IPA</text>
+<text x="60" y="78" text-anchor="middle" font-family="Helvetica,Arial,DejaVu Sans,sans-serif" font-size="8" stroke="none" fill="#fff">99,9%</text>
+</g><text x="60" y="113" text-anchor="middle" font-family="Helvetica,Arial,DejaVu Sans,sans-serif" font-size="9" font-weight="700" fill="#555">ισοπροπυλική</text></svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="1" y="1" width="118" height="118" rx="14" fill="#f4f2ed" stroke="#ddd8cf"/><g stroke="#2b2b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M10 40 h62 l0 30 h-62 z" fill="#b9b9b9"/>
+<path d="M10 43 h62" stroke="#c33" stroke-width="3"/>
+<path d="M10 49 h62 M10 55 h62 M10 61 h62 M10 67 h62" stroke="#9a9a9a" stroke-width="1"/>
+<path d="M72 42 q16 -4 34 -14" stroke="#c33" stroke-width="5" fill="none"/>
+<path d="M72 48 q18 0 36 -6" stroke="#b9b9b9" stroke-width="5" fill="none"/>
+<path d="M72 54 q18 4 36 4" stroke="#b9b9b9" stroke-width="5" fill="none"/>
+<path d="M72 60 h8 l0 10 h-8" fill="#b9b9b9"/>
+<path d="M60 82 v12 M30 82 v12" stroke="#888" stroke-width="1.5"/>
+<path d="M30 88 h30" stroke="#888" stroke-width="1.5"/>
+<text x="45" y="104" text-anchor="middle" font-family="Helvetica,Arial,DejaVu Sans,sans-serif" font-size="8" stroke="none" fill="#777">ξεκολλάς 3</text>
+</g></svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="1" y="1" width="118" height="118" rx="14" fill="#f4f2ed" stroke="#ddd8cf"/><g stroke="#2b2b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<rect x="14" y="30" width="92" height="10" fill="#222"/>
+<g fill="#222" stroke="none">
+<rect x="18" y="40" width="2" height="9"/><circle cx="19" cy="50" r="3"/><rect x="26" y="40" width="2" height="9"/><circle cx="27" cy="50" r="3"/><rect x="34" y="40" width="2" height="9"/><circle cx="35" cy="50" r="3"/><rect x="42" y="40" width="2" height="9"/><circle cx="43" cy="50" r="3"/><rect x="50" y="40" width="2" height="9"/><circle cx="51" cy="50" r="3"/><rect x="58" y="40" width="2" height="9"/><circle cx="59" cy="50" r="3"/><rect x="66" y="40" width="2" height="9"/><circle cx="67" cy="50" r="3"/><rect x="74" y="40" width="2" height="9"/><circle cx="75" cy="50" r="3"/><rect x="82" y="40" width="2" height="9"/><circle cx="83" cy="50" r="3"/><rect x="90" y="40" width="2" height="9"/><circle cx="91" cy="50" r="3"/><rect x="98" y="40" width="2" height="9"/><circle cx="99" cy="50" r="3"/>
+</g>
+<rect x="14" y="74" width="92" height="10" fill="#222"/>
+<g fill="#222" stroke="none">
+<rect x="22" y="65" width="2" height="9"/><circle cx="23" cy="64" r="3"/><rect x="30" y="65" width="2" height="9"/><circle cx="31" cy="64" r="3"/><rect x="38" y="65" width="2" height="9"/><circle cx="39" cy="64" r="3"/><rect x="46" y="65" width="2" height="9"/><circle cx="47" cy="64" r="3"/><rect x="54" y="65" width="2" height="9"/><circle cx="55" cy="64" r="3"/><rect x="62" y="65" width="2" height="9"/><circle cx="63" cy="64" r="3"/><rect x="70" y="65" width="2" height="9"/><circle cx="71" cy="64" r="3"/><rect x="78" y="65" width="2" height="9"/><circle cx="79" cy="64" r="3"/><rect x="86" y="65" width="2" height="9"/><circle cx="87" cy="64" r="3"/><rect x="94" y="65" width="2" height="9"/><circle cx="95" cy="64" r="3"/>
+</g>
+<path d="M60 22 v-10 M55 17 l5 -5 l5 5" fill="none"/>
+<path d="M60 92 v10 M55 97 l5 5 l5 -5" fill="none"/>
+</g><text x="60" y="113" text-anchor="middle" font-family="Helvetica,Arial,DejaVu Sans,sans-serif" font-size="9" font-weight="700" fill="#555">Dual Lock</text></svg>

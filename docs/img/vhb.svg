@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="1" y="1" width="118" height="118" rx="14" fill="#f4f2ed" stroke="#ddd8cf"/><g stroke="#2b2b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="60" cy="62" rx="40" ry="40" fill="#7d7f80"/>
+<ellipse cx="60" cy="62" rx="40" ry="40" fill="none" stroke="#c0392b" stroke-width="3"/>
+<ellipse cx="60" cy="62" rx="22" ry="22" fill="#d9c9a8"/>
+<ellipse cx="60" cy="62" rx="16" ry="16" fill="#f4f2ed"/>
+<path d="M98 72 l14 22 h-14" fill="#c0392b"/>
+<text x="60" y="30" text-anchor="middle" font-family="Helvetica,Arial,DejaVu Sans,sans-serif" font-size="9" font-weight="700" stroke="none" fill="#fff">VHB</text>
+</g><text x="60" y="113" text-anchor="middle" font-family="Helvetica,Arial,DejaVu Sans,sans-serif" font-size="9" font-weight="700" fill="#555">3M VHB</text></svg>

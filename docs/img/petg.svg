@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect x="1" y="1" width="118" height="118" rx="14" fill="#f4f2ed" stroke="#ddd8cf"/><g stroke="#2b2b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="60" cy="58" r="44" fill="#333"/>
+<circle cx="60" cy="58" r="38" fill="#8fa3b0"/>
+<circle cx="60" cy="58" r="20" fill="none" stroke="#7a8e9b" stroke-width="1"/><circle cx="60" cy="58" r="23" fill="none" stroke="#7a8e9b" stroke-width="1"/><circle cx="60" cy="58" r="26" fill="none" stroke="#7a8e9b" stroke-width="1"/><circle cx="60" cy="58" r="29" fill="none" stroke="#7a8e9b" stroke-width="1"/><circle cx="60" cy="58" r="32" fill="none" stroke="#7a8e9b" stroke-width="1"/><circle cx="60" cy="58" r="35" fill="none" stroke="#7a8e9b" stroke-width="1"/>
+<circle cx="60" cy="58" r="18" fill="#333"/>
+<circle cx="60" cy="58" r="8" fill="#f4f2ed"/>
+<path d="M97 64 q10 18 -4 34" fill="none" stroke="#8fa3b0" stroke-width="2.5"/>
+</g><text x="60" y="113" text-anchor="middle" font-family="Helvetica,Arial,DejaVu Sans,sans-serif" font-size="9" font-weight="700" fill="#555">PETG 1,75</text></svg>

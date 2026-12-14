@@ -4,7 +4,7 @@
 
 ## Η τελική διάταξη με μια ματιά
 
-Όλα τα ηλεκτρονικά και οι δύο κεραίες μπαίνουν σε ένα κουτί 150×110 mm, στο πλάι της συσκευής, προς τα πίσω και χαμηλά. Απ' έξω δεν φαίνεται καμία κεραία. Από το κουτί βγαίνουν μόνο 3 καλώδια, όλα από κάτω.
+Όλα τα ηλεκτρονικά και οι δύο κεραίες μπαίνουν σε ένα [κουτί 150×110×70 mm IP65 (Anga PS-B100E)](https://www.skroutz.gr/s/52170135/Kouti-Diakladosis-Plastiko-150x110x70mm-Ip65-Vides-Anga-Ps-b100e.html), στο πλάι της συσκευής, προς τα πίσω και χαμηλά. Απ' έξω δεν φαίνεται καμία κεραία. Από το κουτί βγαίνουν μόνο 3 καλώδια, όλα από κάτω.
 
 1. **Κουτί:** πλακέτα LilyGO, μπαταρία 18650, HX711, κεραία LTE κολλημένη στο καπάκι και κεραία GPS στην πάνω πλευρά, όλα μέσα.
 2. **Ζυγαριά:** 4 μικρές βάσεις, μία κάτω από κάθε πόδι. Τα καλώδιά τους ενώνονται σε ένα σημείο πίσω-κάτω και ένα καλώδιο ανεβαίνει στο κουτί.
@@ -23,18 +23,19 @@
 
 Τα περισσότερα τα έχεις ήδη: πλακέτα με τις δύο κεραίες της, κουτί, αισθητήρες βάρους, HX711 και DS18B20. Για μία εγκατάσταση λείπουν μόνο μικρούλικα λίγων ευρώ.
 
-| Είδος (link) | Ποσότητα | Κατάστημα | Τιμή (με ΦΠΑ) | Γιατί |
-| --- | --- | --- | --- | --- |
-| [Στυπιοθλίπτης PG-07 (π.χ. Haitronic HS1357PG7B)](https://www.skroutz.gr/c/4118/diafora-ilektrologika-ylika/f/1094959/stypiothliptis.html) | 3 (+1 εφεδρικός) | Skroutz | \~€0,20/τεμ. | Τα 3 καλώδια της εγκατάστασης |
-| [Καλώδιο συναγερμού θωρακισμένο 4×0,22 mm²](https://www.skroutz.gr/c/2621/kalodia-synagermon/f/1436077/4x0-22.html) | 2–3 m | Skroutz (ανά μέτρο) | \~€0,11–0,20/m | Από το σημείο ένωσης των αισθητήρων στο HX711, και για προέκταση του DS18B20 |
-| [Καλωδιοταινία (flat ribbon) 28AWG](https://www.bestprice.gr/search?q=flat+ribbon+cable) ή [GRobotronics 10 αγωγών](https://grobotronics.com/ribbon-10wire-1m.html) — ξεκολλάς 3 κλώνους | 20 cm (πωλείται ανά μέτρο) | BestPrice · GRobotronics | \~€0,50–1,20/m | Το πέρασμα από το λάστιχο χωρίς διαρροή |
-| [3M VHB 110GF ταινία διπλής όψης 19 mm × 3 m](https://www.skroutz.gr/s/18929497/3M-VHB-110GF-Aytokolliti-Tainia-Diplis-Opsis-Gri-3mx19mm.html) | 1 ρολάκι | Skroutz | \~€11 | Για να κολλήσουν οι κεραίες μέσα στο κουτί |
-| [3M Dual Lock 25 mm × 1 m](https://www.skroutz.gr/c/653/autokollites-tainies.html?keyphrase=dual+lock) ή [μαγνήτες-πέλματα Magnitech Φ20 M4](https://www.skroutz.gr/c/3519/magnites/m/102538/Magnitech.html) | 2 λωρίδες ή 2–4 μαγνήτες | Skroutz | Dual Lock από \~€9,30 · μαγνήτης \~€5,35 | Στερέωση του κουτιού |
-| [Νήμα PETG 1,75 mm 1 kg (π.χ. eSun γκρι)](https://www.skroutz.gr/s/18384261/Esun-PETG-3D-Printer-Filament-1-75mm-Solid-Grey-1kg-1tmch-Spool.html) | 1 καρούλι (θέλεις \~250 g) | Skroutz | \~€18–20 | Θήκες για τους αισθητήρες κάτω από τα πόδια |
-| [Αυτοκόλλητες βάσεις δεματικών](https://www.skroutz.gr/search?keyphrase=%CE%B2%CE%AC%CF%83%CE%B7+%CE%B4%CE%B5%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CF%8E%CE%BD) | 1 σακουλάκι | Skroutz | από \~€2 | Κρυφή διαδρομή καλωδίων |
-| [Θερμοσυστελλόμενα σε κασετίνα](https://www.skroutz.gr/c/3332/thermosystellomena/f/1436486/kasetina.html) | 1 κασετίνα | Skroutz | από \~€3,70 | Μόνωση στις ενώσεις |
-| [Silica gel σακουλάκια](https://www.bestprice.gr/search?q=silica+gel) | 1 συσκευασία | BestPrice | \~€7 (50 τεμ.) | Υγρασία μέσα στο κουτί |
-| [Ισοπροπυλική αλκοόλη 99,9% 1 L](https://www.skroutz.gr/s/30112858/River-Hellas-Isopropyliki-Alkooli-99-9-1000ml.html) | 1 | Skroutz | \~€6,80 | Καθάρισμα επιφανειών πριν τις ταινίες |
+| Εικόνα | Είδος (link) | Ποσότητα | Κατάστημα | Τιμή (με ΦΠΑ) | Γιατί |
+| --- | --- | --- | --- | --- | --- |
+| <img src="img/kouti_150x110.svg" width="64" alt="κουτί 150×110×70"> | [Κουτί διακλάδωσης IP65 150×110×70 mm (Anga PS-B100E)](https://www.skroutz.gr/s/52170135/Kouti-Diakladosis-Plastiko-150x110x70mm-Ip65-Vides-Anga-Ps-b100e.html) | 1 | Skroutz | **το έχεις ήδη** | Εδώ μπαίνουν όλα τα ηλεκτρονικά και οι κεραίες |
+| <img src="img/stypiothliptis.svg" width="64" alt="στυπιοθλίπτης PG-07"> | [Στυπιοθλίπτης PG-07 (π.χ. Haitronic HS1357PG7B)](https://www.skroutz.gr/c/4118/diafora-ilektrologika-ylika/f/1094959/stypiothliptis.html) | 3 (+1 εφεδρικός) | Skroutz | \~€0,20/τεμ. | Τα 3 καλώδια της εγκατάστασης |
+| <img src="img/kalodio_synagermou.svg" width="64" alt="καλώδιο συναγερμού"> | [Καλώδιο συναγερμού θωρακισμένο 4×0,22 mm²](https://www.skroutz.gr/c/2621/kalodia-synagermon/f/1436077/4x0-22.html) | 2–3 m | Skroutz (ανά μέτρο) | \~€0,11–0,20/m | Από το σημείο ένωσης των αισθητήρων στο HX711, και για προέκταση του DS18B20 |
+| <img src="img/kalodiotainia.svg" width="64" alt="καλωδιοταινία"> | [Καλωδιοταινία (flat ribbon) 28AWG](https://www.bestprice.gr/search?q=flat+ribbon+cable) ή [GRobotronics 10 αγωγών](https://grobotronics.com/ribbon-10wire-1m.html) — ξεκολλάς 3 κλώνους | 20 cm (πωλείται ανά μέτρο) | BestPrice · GRobotronics | \~€0,50–1,20/m | Το πέρασμα από το λάστιχο χωρίς διαρροή |
+| <img src="img/vhb.svg" width="64" alt="ταινία 3M VHB"> | [3M VHB 110GF ταινία διπλής όψης 19 mm × 3 m](https://www.skroutz.gr/s/18929497/3M-VHB-110GF-Aytokolliti-Tainia-Diplis-Opsis-Gri-3mx19mm.html) | 1 ρολάκι | Skroutz | \~€11 | Για να κολλήσουν οι κεραίες μέσα στο κουτί |
+| <img src="img/dual_lock.svg" width="64" alt="3M Dual Lock"><br><img src="img/magnitis.svg" width="64" alt="μαγνήτης-πέλμα"> | [3M Dual Lock 25 mm × 1 m](https://www.skroutz.gr/c/653/autokollites-tainies.html?keyphrase=dual+lock) ή [μαγνήτες-πέλματα Magnitech Φ20 M4](https://www.skroutz.gr/c/3519/magnites/m/102538/Magnitech.html) | 2 λωρίδες ή 2–4 μαγνήτες | Skroutz | Dual Lock από \~€9,30 · μαγνήτης \~€5,35 | Στερέωση του κουτιού |
+| <img src="img/petg.svg" width="64" alt="νήμα PETG"> | [Νήμα PETG 1,75 mm 1 kg (π.χ. eSun γκρι)](https://www.skroutz.gr/s/18384261/Esun-PETG-3D-Printer-Filament-1-75mm-Solid-Grey-1kg-1tmch-Spool.html) | 1 καρούλι (θέλεις \~250 g) | Skroutz | \~€18–20 | Θήκες για τους αισθητήρες κάτω από τα πόδια |
+| <img src="img/vasi_dematikon.svg" width="64" alt="βάση δεματικού"> | [Αυτοκόλλητες βάσεις δεματικών](https://www.skroutz.gr/search?keyphrase=%CE%B2%CE%AC%CF%83%CE%B7+%CE%B4%CE%B5%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CF%8E%CE%BD) | 1 σακουλάκι | Skroutz | από \~€2 | Κρυφή διαδρομή καλωδίων |
+| <img src="img/thermosystellomena.svg" width="64" alt="θερμοσυστελλόμενα"> | [Θερμοσυστελλόμενα σε κασετίνα](https://www.skroutz.gr/c/3332/thermosystellomena/f/1436486/kasetina.html) | 1 κασετίνα | Skroutz | από \~€3,70 | Μόνωση στις ενώσεις |
+| <img src="img/silica_gel.svg" width="64" alt="silica gel"> | [Silica gel σακουλάκια](https://www.bestprice.gr/search?q=silica+gel) | 1 συσκευασία | BestPrice | \~€7 (50 τεμ.) | Υγρασία μέσα στο κουτί |
+| <img src="img/isopropyliki.svg" width="64" alt="ισοπροπυλική αλκοόλη"> | [Ισοπροπυλική αλκοόλη 99,9% 1 L](https://www.skroutz.gr/s/30112858/River-Hellas-Isopropyliki-Alkooli-99-9-1000ml.html) | 1 | Skroutz | \~€6,80 | Καθάρισμα επιφανειών πριν τις ταινίες |
 
 **Δεν χρειάζονται πια:** εξωτερικές κεραίες, καλωδιάκια u.FL → SMA, πλατφόρμα από κόντρα πλακέ και ξεχωριστό κουτάκι για το HX711.
 
