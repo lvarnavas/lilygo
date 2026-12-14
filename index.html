@@ -118,6 +118,45 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 </main>
 
 <style>
+.notes{border-top:1px solid var(--line)}
+.notes>div{max-width:1400px;margin:0 auto;padding:26px 20px 8px}
+.notes h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.notes>div>p{margin:0 0 14px;color:var(--mute);max-width:70ch}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.ex article{background:var(--panel);border-radius:18px;padding:18px;border-left:6px solid var(--acc)}
+.ex h3{margin:0 0 4px;font-size:20px}
+.ex .when{margin:0 0 10px;font-weight:600}
+.ex ul{margin:0;padding-left:20px}
+.ex li{margin:4px 0}
+</style>
+<section class="notes" aria-labelledby="ex-h">
+ <div>
+  <h2 id="ex-h">Πότε αλλάζει η εγκατάσταση</h2>
+  <p>Το μοντέλο δείχνει τη βασική εγκατάσταση. Μόνο σε δύο περιπτώσεις χρειάζεται κάτι επιπλέον.</p>
+  <div class="ex">
+   <article>
+    <h3>1. Αδύναμο σήμα κινητής</h3>
+    <p class="when">Όταν: με το κουτί κλειστό στη θέση του, το AT+CSQ βγαίνει κάτω από 10.</p>
+    <ul>
+     <li>Δοκίμασε πρώτα ένα σημείο λίγο πιο ψηλά ή πιο μπροστά στο πλάι.</li>
+     <li>Αν δεν φτιάξει: ένα καλωδιάκι u.FL → SMA female (MikroTik ACSMAUFL, Hellas Digital, €8,49) και μια μικρή κεραία LTE με SMA που βιδώνει απευθείας πάνω στο κουτί.</li>
+     <li>Η κεραία μένει πάνω στο κουτί σαν κοντό «δάχτυλο», χωρίς καλώδιο ως την οροφή. Η GPS δεν χρειάζεται ποτέ εξωτερική.</li>
+    </ul>
+   </article>
+   <article>
+    <h3>2. Συσκευή με ρόδες</h3>
+    <p class="when">Όταν: η συσκευή πατάει σε ρόδες αντί για πόδια, οπότε οι βάσεις βάρους δεν κάθονται σωστά.</p>
+    <ul>
+     <li>Στη θέση των 4 βάσεων μπαίνει πλατφόρμα: δύο πλάκες θαλάσσιο κόντρα πλακέ 18 mm, με τους 4 αισθητήρες ανάμεσα, στις γωνίες.</li>
+     <li>Η συσκευή ανεβαίνει 4–5 cm. Η γρίλια του συμπιεστή πρέπει να μένει ελεύθερη και η πόρτα να ανοίγει άνετα.</li>
+     <li>Η σύνδεση των αισθητήρων, το σημείο ένωσης και η βαθμονόμηση μένουν ίδια.</li>
+    </ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
 .parts{border-top:1px solid var(--line)}
 .parts>div{max-width:1400px;margin:0 auto;padding:26px 20px 40px}
 .parts h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
