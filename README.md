@@ -22,3 +22,4 @@
 | Κινούμενη επίδειξη 12 βημάτων | https://lvarnavas.github.io/lilygo/vima-vima.html | `vima-vima.html` |
 | Γραπτός οδηγός βήμα-βήμα | [docs/egkatastasi-vima-vima.md](docs/egkatastasi-vima-vima.md) | |
 | Πλήρης οδηγός εγκατάστασης (υλικά, καταστήματα, λεπτομέρειες) | [docs/odigos-egkatastasis.md](docs/odigos-egkatastasis.md) | |
+| Βάσεις βάρους για 3D εκτύπωση (STL, σχέδιο, οδηγίες) | [3d-print/](3d-print/) | `3d-print/*.stl` |
