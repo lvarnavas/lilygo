@@ -8,18 +8,22 @@
 
 ## Τι χρειάζεσαι
 
-| Υλικό | Ποσότητα | Για που | Πού το βρίσκεις |
+| Υλικό | Ποσότητα | Για πού | Πού το βρίσκεις (link) |
 | --- | --- | --- | --- |
-| Καλώδιο συναγερμού θωρακισμένο 4×0,22 mm² | 6 m | 4 κομμάτια \~1 m (βάσεις → σημείο ένωσης) και 1,5 m (σημείο ένωσης → κουτί) | Ηλεκτρολογικό ή Skroutz |
-| Κλέμες WAGO 221-412 (2 θέσεων) | 8 | Σημείο ένωσης χωρίς κολλητήρι | Ηλεκτρολογικό |
-| Μικρό κουτί IP65 (π.χ. Gainta G201, 64×58 mm) | 1 | Σημείο ένωσης | GRobotronics |
-| Στυπιοθλίπτης PG-07 | 8 | 3 στο κυρίως κουτί, 5 στο κουτάκι ένωσης | GRobotronics, €0,20 |
-| Λεπτό πλακέ καλώδιο 3 αγωγών (καλωδιοταινία) | 20 cm | Πέρασμα αισθητήρα θερμοκρασίας από το λάστιχο | Κατάστημα ηλεκτρονικών |
-| Καλώδιο USB-A → USB-C, 2 m, και φορτιστής 5 V / 2 A | 1 | Τροφοδοσία | Οποιοδήποτε κατάστημα |
-| 4 θήκες βάρους, τυπωμένες σε PETG | 4 | Ο αισθητήρας κάτω από κάθε πόδι | Δικός σου εκτυπωτής |
-| 3M Dual Lock ή 2–4 μαγνήτες-πέλματα Φ20 M4 | — | Στερέωση κουτιού | Skroutz · Magnitech |
-| Αφρώδης ταινία διπλής όψης | 1 ρολάκι | Κεραίες μέσα στο κουτί | Χρωματοπωλείο |
-| Θερμοσυστελλόμενα (σετ), tie-wraps, αυτοκόλλητα κλιπ καλωδίων, θερμόκολλα, silica gel, ισοπροπυλική | — | Ενώσεις, στερέωση, υγρασία | Κατάστημα ηλεκτρονικών ή εργαλείων |
+| Καλώδιο συναγερμού θωρακισμένο 4×0,22 mm² | 6 m | 4 κομμάτια \~1 m (βάσεις → σημείο ένωσης) και 1,5 m (σημείο ένωσης → κουτί) | [Skroutz, ανά μέτρο \~€0,11–0,20](https://www.skroutz.gr/c/2621/kalodia-synagermon/f/1436077/4x0-22.html) |
+| Κλέμες WAGO 221-412 (2 θέσεων) | 8 | Σημείο ένωσης χωρίς κολλητήρι | [Skroutz, \~€0,42/τεμ.](https://www.skroutz.gr/s/65420604/221-412-wago-compact-splicing-connector-all-conductor-types-4mm-221-412.html) |
+| Μικρό κουτί IP65 (π.χ. Gainta G201, 64×58 mm) | 1 | Σημείο ένωσης | [GRobotronics (G201)](https://grobotronics.com/64x58x35mm-abs-ip65-gainta-g201.html?sl=en) · [Skroutz, κουτιά Gainta](https://www.skroutz.gr/c/4744/koutia-kataskeyon/m/22371/Gainta.html) |
+| Στυπιοθλίπτης PG-07 | 8 | 3 στο κυρίως κουτί, 5 στο κουτάκι ένωσης | [Skroutz, \~€0,20/τεμ.](https://www.skroutz.gr/c/4118/diafora-ilektrologika-ylika/f/1094959/stypiothliptis.html) |
+| Λεπτό πλακέ καλώδιο 3 αγωγών (καλωδιοταινία) | 20 cm | Πέρασμα αισθητήρα θερμοκρασίας από το λάστιχο | [BestPrice](https://www.bestprice.gr/search?q=flat+ribbon+cable) · [GRobotronics, €1,20/m](https://grobotronics.com/ribbon-10wire-1m.html) |
+| Καλώδιο USB-A → USB-C, 2 m, και φορτιστής 5 V / 2 A | 1 | Τροφοδοσία | [Καλώδιο: BestPrice, από \~€4](https://www.bestprice.gr/item/2159862249/ugreen-us288-braided-usb-a-to-usb-c-2m-black-6957303861286.html) · [Φορτιστής: Skroutz, \~€4–6](https://www.skroutz.gr/c/581/fortistes-kinhtwn-tilefwnwn/f/630553/fortistis-choris-kalodio-antaptores.html?keyphrase=5v+2a+usb) |
+| 4 θήκες βάρους, τυπωμένες σε PETG | 4 | Ο αισθητήρας κάτω από κάθε πόδι | [Αρχεία STL](../3d-print/) · [νήμα PETG: Skroutz](https://www.skroutz.gr/s/18384261/Esun-PETG-3D-Printer-Filament-1-75mm-Solid-Grey-1kg-1tmch-Spool.html) |
+| 3M Dual Lock ή 2–4 μαγνήτες-πέλματα Φ20 M4 | — | Στερέωση κουτιού | [Dual Lock: Skroutz](https://www.skroutz.gr/c/653/autokollites-tainies.html?keyphrase=dual+lock) · [Μαγνήτες: Skroutz/Magnitech](https://www.skroutz.gr/c/3519/magnites/m/102538/Magnitech.html) |
+| Αφρώδης ταινία διπλής όψης (3M VHB) | 1 ρολάκι | Κεραίες μέσα στο κουτί | [Skroutz, \~€11](https://www.skroutz.gr/s/18929497/3M-VHB-110GF-Aytokolliti-Tainia-Diplis-Opsis-Gri-3mx19mm.html) |
+| Θερμοσυστελλόμενα (σετ) | 1 | Ενώσεις | [Skroutz, από \~€3,70](https://www.skroutz.gr/c/3332/thermosystellomena/f/1436486/kasetina.html) |
+| Tie-wraps και αυτοκόλλητες βάσεις δεματικών | 1 σακουλάκι το καθένα | Στερέωση καλωδίων | [Βάσεις: Skroutz](https://www.skroutz.gr/search?keyphrase=%CE%B2%CE%AC%CF%83%CE%B7+%CE%B4%CE%B5%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CF%8E%CE%BD) · [Tie-wraps: Skroutz](https://www.skroutz.gr/search?keyphrase=%CE%B4%CE%B5%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CE%AC+%CE%BA%CE%B1%CE%BB%CF%89%CE%B4%CE%AF%CF%89%CE%BD) |
+| Θερμόκολλα (στικ) | λίγα | Σφράγισμα τρύπας USB | [Skroutz](https://www.skroutz.gr/search?keyphrase=%CE%B8%CE%B5%CF%81%CE%BC%CE%BF%CE%BA%CF%8C%CE%BB%CE%BB%CE%B1+%CF%83%CF%84%CE%B9%CE%BA) |
+| Silica gel σακουλάκια | 1 συσκευασία | Υγρασία μέσα στο κουτί | [BestPrice, \~€7](https://www.bestprice.gr/search?q=silica+gel) |
+| Ισοπροπυλική αλκοόλη 99,9% | 1 | Καθάρισμα πριν τις ταινίες | [Skroutz, \~€6,80](https://www.skroutz.gr/s/30112858/River-Hellas-Isopropyliki-Alkooli-99-9-1000ml.html) |
 
 **Εργαλεία:** κολλητήρι και καλάι, πολύμετρο, δραπάνο με κλιμακωτό τρυπάνι, απογυμνωτήρας, πιστόλι θερμοκόλλησης, λοστός με ένα ξύλο για το ανασήκωμα, μικρό αλφάδι, 2 μπουκάλια νερό των 5 λίτρων για βαθμονόμηση.
 
